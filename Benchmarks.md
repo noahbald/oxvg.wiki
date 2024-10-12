@@ -14,6 +14,12 @@ OXVG was benchmarked using [divan](https://github.com/nvzqz/divan) while SVGO wa
 
 ## SVGO
 
+| test      | fastest | slowest    | median | mean   | samples | iters |
+| ----      | ------- | -------    | ------ | ----   | ------- | ----- |
+| parse     | 68 µs   | 892 µs     | 71 µs  | 81 µs  | 100     | 100   |
+| optimise  | 456 µs  | 3ms 799 µs | 492 µs | 537 µs | 100     | 100   |
+| whole svg | 605 ms  | 440 ms     | 470 ms | 476 ms | 100     | 100   |
+
 ## Source code
 
 <details>
@@ -68,6 +74,85 @@ const PATH = &str = "";
 
 /// Using the world map svg from https://www.amcharts.com/lib/3/maps/svg/worldHigh.svg
 const LARGE_SVG = &str = "";
+```
+
+</details>
+
+<details>
+<summary>SVGO benchmark source</summary>
+
+```js
+/**
+ * create a file at /benchmark.js
+ * run `node ./benchmark.js`
+ * In my case I'm using nushell, an easy way to process the results is as follows
+ * ```nu
+ * let result = (node ./benchmark.js | lines | parse "{key}: {value}" | update value {|| $in | into duration })
+ * # sort results to get fastest/slowest
+ * $result | where key == "parse" | sort-by value
+ * # get statistical info
+ * $result | where key == "parse" | math median
+ * $result | where key == "parse" | math avg
+ * ```
+ */
+import { optimize } from './lib/svgo-node.js';
+import { parsePathData } from './lib/path.js';
+import { fn } from './plugins/convertPathData.js';
+
+function main() {
+  for (let i = 0; i < 100; i += 1) {
+    parse();
+    optimise();
+    svg();
+  }
+}
+
+function parse() {
+  console.time('parse');
+  parsePathData(PATH);
+  console.timeEnd('parse');
+}
+
+function optimise() {
+  const {
+    element: { enter },
+  } = fn(
+    { type: 'root', children: [] },
+    { applyTransforms: false, applyTransformsStroked: false },
+  );
+  const node = {
+    type: 'element',
+    name: 'path',
+    attributes: { d: PATH },
+    children: [],
+  };
+  console.time('optimise');
+  enter(node);
+  console.timeEnd('optimise');
+}
+
+function svg() {
+  const config = {
+    plugins: [
+      {
+        name: 'convertPathData',
+        params: {
+          applyTransforms: false,
+          applyTransformsStroked: false,
+        },
+      },
+    ],
+  };
+  console.time('svg');
+  optimize(LARGE_SVG, config);
+  console.timeEnd('svg');
+}
+
+/// Using the United Arab Emirates path from https://www.amcharts.com/lib/3/maps/svg/worldHigh.svg
+const PATH = "";
+
+/// Using the world map svg from https://www.amcharts.com/lib/3/maps/svg/worldHigh.svg
+const LARGE_SVG = ``;
 ```
 
 </details>
