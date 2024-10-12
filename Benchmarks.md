@@ -94,6 +94,11 @@ const LARGE_SVG = &str = "";
  * $result | where key == "parse" | math median
  * $result | where key == "parse" | math avg
  * ```
+ *
+ * bunjs also produces results around 2x faster than Node
+ * ```nu
+ * let result = (bun ./benchmark.js | lines | parse "[{value}] {key}" | update value {|| $in | into duration })
+ * ```
  */
 import { optimize } from './lib/svgo-node.js';
 import { parsePathData } from './lib/path.js';
@@ -187,6 +192,12 @@ const LARGE_SVG = ``;
                                          Local IP (wlan0): 192.168.1.62/24
                                          Battery (BAT): 95% [Discharging]
                                          Locale: en_US.UTF-8
+
+> node --version
+v20.15.0
+
+> cargo --version
+cargo 1.79.0 (ffa9cf99a 2024-06-03)
 ```
 
 </details>
