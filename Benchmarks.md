@@ -1,0 +1,105 @@
+# Path parsing & Optimisation
+
+When parsing a detailed [world map](https://www.amcharts.com/lib/3/maps/svg/worldHigh.svg) consider the following comparisons in some off-the-bat benchmarks.
+
+OXVG was benchmarked using [divan](https://github.com/nvzqz/divan) while SVGO was benchmarked using `console.time`.
+
+## OXVG
+
+| test      | fastest | slowest | median | mean   | samples | iters |
+| ----      | ------- | ------- | ------ | ----   | ------- | ----- |
+| parse     | 30 µs   | 96 µs   | 30 µs  | 32 µs  | 100     | 100   |
+| optimise  | 136 µs  | 221 µs  | 136 µs | 141 µs | 100     | 100   |
+| whole svg | 146 ms  | 153 ms  | 147 ms | 147 ms | 100     | 100   |
+
+## SVGO
+
+## Source code
+
+<details>
+<summary>OXVG benchmark source</summary>
+
+```rs
+use divan::Bencher;
+
+fn main() {
+    divan::main();
+}
+
+#[divan::bench]
+fn parse(bencher: Bencher) {
+    bencher.bench(|| oxvg_path::Path::parse(PATH));
+}
+
+#[divan::bench]
+fn optimise(bencher: Bencher) {
+    let path = oxvg_path::Path::parse(PATH).unwrap();
+    bencher.bench(|| -> oxvg_path::Path {
+        oxvg_path::convert::run(
+            &path,
+            &oxvg_path::convert::Options::default(),
+            &oxvg_path::convert::StyleInfo::empty(),
+        )
+    });
+}
+
+#[divan::bench]
+fn svg(bencher: Bencher) {
+    use xml5ever::{
+        driver::{parse_document, XmlParseOpts},
+        tendril::TendrilSink,
+    };
+
+    bencher
+        .with_inputs(|| {
+            let job: oxvg_optimiser::Jobs =
+                serde_json::from_str(r#"{ "convertPathData": {} }"#).unwrap();
+            let dom: rcdom::RcDom =
+                parse_document(rcdom::RcDom::default(), XmlParseOpts::default()).one(LARGE_SVG);
+            [(job, dom)]
+        })
+        .bench_values(|[(job, dom)]| job.run(&dom));
+}
+
+/// Using the United Arab Emirates path from https://www.amcharts.com/lib/3/maps/svg/worldHigh.svg
+const PATH = &str = "";
+
+/// Using the world map svg from https://www.amcharts.com/lib/3/maps/svg/worldHigh.svg
+const LARGE_SVG = &str = "";
+```
+
+</details>
+
+<details>
+<summary>Hardware</summary>
+
+```log
+                  -`                     noah@archlinux
+                 .o+`                    --------------
+                `ooo/                    OS: Arch Linux x86_64
+               `+oooo:                   Host: G5 KC
+              `+oooooo:                  Kernel: Linux 6.10.10-arch1-1
+              -+oooooo+:                 Uptime: 46 seconds
+            `/:-:++oooo+:                Packages: 1219 (pacman)
+           `/++++/+++++++:               Shell: nushell 0.98.0
+          `/++++++++++++++:              Display (BOE08B3): 1920x1080 @ 144 Hz in 16″
+         `/+++ooooooooooooo/`            DE: GNOME 47.0
+        ./ooosssso++osssssso+`           WM: Mutter (X11)
+       .oossssso-````/ossssss+`          WM Theme: Adwaita
+      -osssssso.      :ssssssso.         Theme: Adwaita [GTK2/3/4]
+     :osssssss/        osssso+++.        Icons: Adwaita [GTK2/3/4]
+    /ossssssss/        +ssssooo/-        Font: Atkinson Hyperlegible (13pt) [GTK2/3/4]
+  `/ossssso+/:-        -:/+osssso+-      Cursor: Adwaita (24px)
+ `+sso+:-`                 `.-/+oso:     Terminal: zellij 0.40.1
+`++:.                           `-/+/    CPU: Intel(R) Core(TM) i5-10500H (12) @ 4.50 GHz
+.`                                 `/    GPU 1: NVIDIA GeForce RTX 3060 Mobile / Max-Q
+                                         GPU 2: Intel UHD Graphics @ 1.05 GHz [Integrated]
+                                         Memory: 4.34 GiB / 15.32 GiB (28%)
+                                         Swap: 0 B / 4.00 GiB (0%)
+                                         Disk (/): 328.10 GiB / 475.94 GiB (69%) - btrfs
+                                         Local IP (wlan0): 192.168.1.62/24
+                                         Battery (BAT): 95% [Discharging]
+                                         Locale: en_US.UTF-8
+```
+
+</details>
