@@ -1,8 +1,9 @@
 # Path parsing & Optimisation
 
 When parsing a detailed [world map](https://www.amcharts.com/lib/3/maps/svg/worldHigh.svg) consider the following comparisons in some off-the-bat benchmarks.
-
 OXVG was benchmarked using [divan](https://github.com/nvzqz/divan) while SVGO was benchmarked using `console.time`.
+
+Remember to always take benchmarks with a grain of salt. Performance may vary depending on hardware and platform. That being said, as of 12th October 2024, not much effort has been made into optimising OXVG runtime performance, yet we see an average 3.2x improvement.
 
 ## OXVG
 
