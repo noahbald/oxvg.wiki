@@ -98,7 +98,7 @@ const LARGE_SVG = &str = "";
  *
  * bunjs also produces results around 2x faster than Node
  * ```nu
- * let result = (bun ./benchmark.js | lines | parse "[{value}] {key}" | update value {|| $in | into duration })
+ * let result = (bun ./benchmark.js err>| lines | parse "[{value}] {key}" | update value {|| $in | into duration })
  * ```
  */
 import { optimize } from './lib/svgo-node.js';
