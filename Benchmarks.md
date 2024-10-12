@@ -20,6 +20,8 @@ OXVG was benchmarked using [divan](https://github.com/nvzqz/divan) while SVGO wa
 <summary>OXVG benchmark source</summary>
 
 ```rs
+/// Create a file at `crates/oxvg_optimiser/benches/path.rs`
+/// Run the command `cargo bench -q -p oxvg_optimiser --profile bench`
 use divan::Bencher;
 
 fn main() {
