@@ -18,7 +18,7 @@ OXVG was benchmarked using [divan](https://github.com/nvzqz/divan) while SVGO wa
 | ----      | ------- | -------    | ------ | ----   | ------- | ----- |
 | parse     | 68 µs   | 892 µs     | 71 µs  | 81 µs  | 100     | 100   |
 | optimise  | 456 µs  | 3ms 799 µs | 492 µs | 537 µs | 100     | 100   |
-| whole svg | 605 ms  | 440 ms     | 470 ms | 476 ms | 100     | 100   |
+| whole svg | 440 ms  | 605 ms     | 470 ms | 476 ms | 100     | 100   |
 
 ## Source code
 
