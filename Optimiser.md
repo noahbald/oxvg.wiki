@@ -13,3 +13,6 @@ For now, we solely use rcdom which is missing some features essential for our us
 
 - **Doesn't support valueless attributes**: Attributes formatted alike `<svg attr />` is valid HTML but not XML. Because of oxvg's dependencies, invalid XML syntax is not supported and will be converted to `<svg attr="" />`. This may change in the future as we experiment with different parsers.
 - **Doesn't support CData**: CData sections, which are useful for extended portions of unescaped text, will be represented as a text node instead.
+
+## Style optimisations
+Instead of using CSSO we're using lightningcss as a Rust library. Because of this certain style configuration options are unavailable, however this tradeoff bring a faster runtime, simpler implementation, and more effective optimisations.
