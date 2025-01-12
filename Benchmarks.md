@@ -1,3 +1,27 @@
+# SVG Optimisation
+When running SVGOs defaults against OXVG's defaults -- which are almost identical -- OXVG runs considerably faster.
+
+Just running it once yields the following comparison, bringing a 10x improvement overall and 3.5x improvement for the actual optimization. This shows that the main bottleneck of svgo is the cold start of node/bun, reading files, and writing to stdout. If your use case is focused on optimizing many/large files then oxvg is for you! If you're more focused on running optimisation on in-memory svgs, then you'll also see positive improvements in performance if you're willing to consider the tradeoffs.
+
+| provider    | total time | optimisation time |
+| --------    | ---------- | ----------------- |
+| oxvg        | 30.85ms    | 25.32ms           |
+| svgo (node) | 383.36ms   | 89ms              |
+| svgo (bun)  | 222.16ms   | 69ms              |
+
+These results are based on running the programs on [blobs.svg](https://gitlab.gnome.org/GNOME/gnome-backgrounds/-/blob/main/backgrounds/blobs-d.svg?plain=1).
+
+<details>
+<summary>How it's run</summary>
+
+```nu
+./target/release/oxvg optimise blobs.svg
+node bin/svgo.js blobs.svg -o -
+bun bin/svgo.js blobs.svg -o -
+```
+
+</details>
+
 # Path parsing & Optimisation
 
 When parsing a detailed [world map](https://www.amcharts.com/lib/3/maps/svg/worldHigh.svg) consider the following comparisons in some off-the-bat benchmarks.
