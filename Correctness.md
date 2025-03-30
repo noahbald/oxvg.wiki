@@ -10,7 +10,8 @@ Consider the following comparisons, as of March 29 2025
 
 | Tool           | Broken Files (#) | Broken Files (%) |
 | -------------- | ---------------- | ---------------- |
-| OXVG (default) | 132              | 11.59%           |
+| OXVG (default) | 165              | 14.48%           |
+| OXVG (none)*   | 165              | 14.48%           |
 | SVGO           | 15               | 1.32%            |
 | svgcleaner     | 3                | 0.26%            |
 
@@ -20,5 +21,8 @@ Consider the following comparisons, as of March 29 2025
 | Tool           | Broken Files (#) | Broken Files (%) |
 | -------------- | ---------------- | ---------------- |
 | OXVG (default) | 1148             | 22.56%           |
+| OXVG (none)*   | 1144             | 22.36%           |
 | SVGO           | 59               | 1.16%            |
 | svgcleaner     | -                | 0.00%            |
+
+*This indicates issues solely in parsing/serializing, no additional processing is run
