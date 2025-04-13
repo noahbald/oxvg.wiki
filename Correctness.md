@@ -26,3 +26,19 @@ Consider the following comparisons, as of March 29 2025
 | svgcleaner     | -                | 0.00%            |
 
 *This indicates issues solely in parsing/serializing, no additional processing is run
+
+<details>
+
+<summary>
+
+How to run tests
+
+</summary>
+
+Follow the instructions in the readme of `packages/correctness/`. In that directory you can set up the optimised files with the following command
+
+```sh
+cargo run optimise -r -. -o optimised/w3c w3c/svg
+```
+
+</details>
