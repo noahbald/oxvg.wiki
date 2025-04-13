@@ -15,7 +15,7 @@ Consider the following comparisons, as of March 29 2025
 | SVGO           | 15               | 1.32%            |
 | svgcleaner     | 3                | 0.26%            |
 
-[oxygen icons](https://www.archlinux.org/packages/extra/any/oxygen-icons-svg/)
+[oxygen icons](https://www.archlinux.org/packages/extra/any/oxygen-icons-svg/) (5092 files)
 
 
 | Tool           | Broken Files (#) | Broken Files (%) |
