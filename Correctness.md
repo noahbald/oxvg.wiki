@@ -20,7 +20,7 @@ Consider the following comparisons, as of April 19 2025
 
 | Tool           | Broken Files (#) | Broken Files (%) |
 | -------------- | ---------------- | ---------------- |
-| OXVG (default) | 3732             | 73.63%           |
+| OXVG (default) | 144              | 2.83%           |
 | OXVG (none)*   | 0                | 0.00%            |
 | SVGO           | 59               | 1.16%            |
 | svgcleaner     | -                | 0.00%            |
