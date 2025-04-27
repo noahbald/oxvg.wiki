@@ -10,7 +10,8 @@ Consider the following comparisons, as of April 19 2025
 
 | Tool           | Broken Files (#) | Broken Files (%) |
 | -------------- | ---------------- | ---------------- |
-| OXVG (default) | 14               | 1.23%           |
+| OXVG (default) | 0                | 0.00%            |
+| OXVG (safe)    | 0                | 0.00%            |
 | OXVG (none)*   | 0                | 0.00%            |
 | SVGO           | 15               | 1.32%            |
 | svgcleaner     | 3                | 0.26%            |
@@ -20,10 +21,11 @@ Consider the following comparisons, as of April 19 2025
 
 | Tool           | Broken Files (#) | Broken Files (%) |
 | -------------- | ---------------- | ---------------- |
-| OXVG (default) | 144              | 2.83%           |
+| OXVG (default) | 0                | 0.00%            |
+| OXVG (safe)    | 0                | 0.00%            |
 | OXVG (none)*   | 0                | 0.00%            |
 | SVGO           | 59               | 1.16%            |
-| svgcleaner     | -                | 0.00%            |
+| svgcleaner     | 0                | 0.00%            |
 
 *This indicates issues solely in parsing/serializing, no additional processing is run
 
@@ -42,3 +44,11 @@ cargo run optimise -r -. -o optimised/w3c w3c/svg
 ```
 
 </details>
+
+---
+
+Some of the w3c test have issues with the testing renderer and are manually checked for the cause. The following are some reasons behind why the w3c tests fail.
+In these cases, what may show as a fail in the testing script is recorded as a pass in the table above.
+
+- Some colour aliases aren't rendered correctly by the tester (https://github.com/Brooooooklyn/canvas/issues/1041)
+- Tests with animations, filters, and fonts are flaky
