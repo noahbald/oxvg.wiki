@@ -4,7 +4,7 @@ Maintaining correctness of SVG documents is important in ensuring OXVG is safe t
 
 Until we reach stability, please be cautious in using OXVG for optimising SVGs. You may use our scripts in `packages/correctness` to assess the number of faulty documents produced by oxvg for a given library of SVGs.
 
-Consider the following comparisons, as of April 19 2025
+Consider the following comparisons, as of April 27 2025
 
 [w3c test suite](http://www.w3.org/Graphics/SVG/Test/20110816/archives/W3C_SVG_11_TestSuite.tar.gz)
 
