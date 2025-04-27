@@ -1,6 +1,6 @@
 Maintaining correctness of SVG documents is important in ensuring OXVG is safe to use for a broad variety of use-cases. We offer two presets for safely optimizing SVGs
 - *default*: Is similar to SVGO's defaults and is safe to use for most SVGs using well-supported features
-- *safe*: Is similar to svgcleaner's defaults and is safe to use for all but a few SVG features
+- *safe*: Is the same as `default`, but has prechecks similar to svgcleaner
 
 Until we reach stability, please be cautious in using OXVG for optimising SVGs. You may use our scripts in `packages/correctness` to assess the number of faulty documents produced by oxvg for a given library of SVGs.
 
