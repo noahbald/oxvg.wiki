@@ -1,9 +1,5 @@
 # SVGO Parity
 
-> [!WARNING]
->
-> If you depend on xml namespaces or doctype entities, please note that our dependency on html5ever doesn't support these features!
-
 There are some differences to SVGO driven by limitations of Rust and the libraries available. Some notable differences are as follows.
 
 ## Configuration
@@ -20,3 +16,6 @@ For now, we solely use rcdom which is missing some features essential for our us
 
 ## Style optimisations
 Instead of using CSSO we're using lightningcss as a Rust library. Because of this certain style configuration options are unavailable, however this tradeoff bring a faster runtime, simpler implementation, and more effective optimisations.
+
+## Jobs/Plugins
+Each plugin has it's differences documented in the [optimiser docs](https://docs.rs/oxvg_optimiser/latest/oxvg_optimiser/)
