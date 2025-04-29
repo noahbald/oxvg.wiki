@@ -5,7 +5,7 @@ Just running it once yields the following comparison, bringing a 10x improvement
 
 | provider    | total time | optimisation time |
 | --------    | ---------- | ----------------- |
-| oxvg        | 30.85ms    | 25.32ms           |
+| oxvg        | 16.44ms    | 12.08ms           |
 | svgo (node) | 383.36ms   | 89ms              |
 | svgo (bun)  | 222.16ms   | 69ms              |
 
