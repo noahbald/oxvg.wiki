@@ -12,14 +12,55 @@ Actions are to be usable in a similar manner to InkScape’s actions, however it
 
 ## Actions
 
+An action is essentially a method which takes in some arguments and changes the state of the application. Actions are pure functions; the application is expected to take the result and update it's own state to send to the next action. 
+
 ### Action Types
 
-- Manipulation
-- UI
+#### Manipulation
+
+#### State
+
+#### UI
 
 ### Response Types
 
 ### Action Specifications
+
+#### UI
+
+UI actions take the state and produce some UI output to the user application
+
+```rust
+struct UIAction {
+  content: String
+}
+```
+
+##### Action list
+
+Returns the list of actions and their specification.
+
+- 🗂️ Type: UI
+- 📥 Input: Nothing
+- 🌟 Output: UIAction -> Dialog
+
+##### Copy
+
+
+
+#### Manipulation
+
+Manipulation actions take the application state and a set of options as input to produce a new 
+
+##### Clone
+
+Creates a deep copy of the selected element and puts it after the selected element. Does not affect the current selection
+
+- 🗂️ Type: UI
+- 📥 Input: State
+- 🌟 Output: State
+- 🔃 Reversal: Removes element after selected element
+
 
 ## interface
 
