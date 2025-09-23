@@ -66,4 +66,4 @@ oxvg can also be configured by using an `oxvgrc.json` file. To output your curre
 oxvg optimise --config
 ```
 
-oxvg will use `oxvgrc.json` as long as the current-working-directory is in -- or a descendant of -- the `oxvgrc`'s directory.
+oxvg will use `oxvgrc.json` in your current working directory or [etcetera's base strategy](https://github.com/lunacookies/etcetera?tab=readme-ov-file#strategies) (e.g. `~/.config/oxvg/config.json`).
