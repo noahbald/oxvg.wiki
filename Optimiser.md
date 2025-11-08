@@ -1,5 +1,54 @@
 The optimiser feature of OXVG aims to be a native drop-in replacement to SVGO. It will take an SVG document and transform it to produce an SVG with a smaller file-size and more compressable content.
 
+It has three main concerns it aims to best the competition in
+- *Runtime performance:* We want to be fast
+- *Correctness:* We don't want to visually change documents
+- *Usability:* We want to be portable, familiar, and simple
+
+# Usage
+
+If you're coming from SVGO, using OXVG should be familiar. However, in an effort to be safer and simpler to use OXVG by default works under the following constraint.
+- Do one thing well (i.e. the Unix Philosophy)
+- Dry-run by default (i.e. do nothing by default)
+
+So the best way to run it is as follows
+```sh
+cat my-file.svg | oxvg optimise > my-file.optimised.svg
+```
+In this way, oxvg only does one thing (optimises the file) without doing anything (reading/writing is handled by `cat` and `>`)
+
+Luckily, we do provide some shortcuts for your ease of use.
+```sh
+# Read and optimise file to stdout
+oxvg optimise my-file.svg
+
+# Read and optimise many files to stdout
+oxvg optimise svgs/
+
+# Read and optimise many files and directories to stdout
+oxvg optimise svgs/ -r
+
+# Read and optimise many files and directories back to input files
+oxvg optimise svgs/ -r -o
+
+# Read and optimise many files and directories to a new location
+oxvg optimise svgs/ -r -o output/
+
+# Read and optimise many files and directories to a new location, including hidden files
+oxvg optimise svgs/ -r -o output/ -.
+```
+
+## Configuration
+oxvg can also be configured by using a configuration file. To output your current config (or default) you can run the following.
+
+```sh
+oxvg optimise --config
+```
+
+oxvg will look in one of two places for a configuration
+- `./oxvgrc.json` within your current-working-directory; or
+- `oxvg/config.json` within [etcetera's base strategy](https://github.com/lunacookies/etcetera?tab=readme-ov-file#strategies) (e.g. `~/.config/oxvg/config.json`).
+
 # SVGO Parity
 
 There are some differences to SVGO driven both by the limitation and advantages of writing such a library natively. Some notable differences are as follows.
