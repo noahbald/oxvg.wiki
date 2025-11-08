@@ -74,3 +74,11 @@ This means, at a general level, you may notice the following differences to SVGO
 
 ## Jobs/Plugins
 Each plugin has it's differences documented in the [optimiser docs](https://docs.rs/oxvg_optimiser/latest/oxvg_optimiser/)
+
+# Alternatives
+
+It's worth considering the following high-quality projects depending on your needs
+
+- [SVGO](https://github.com/svg/svgo): Which OXVG Optimiser is based upon
+- [svgcleaner](https://github.com/RazrFalcon/svgcleaner): A Rust-based lossless optimiser
+- [scour](https://github.com/RazrFalcon/svgcleaner): A Python-based optimiser similar to SVGO
