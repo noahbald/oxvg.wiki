@@ -9,8 +9,6 @@ config:
     xyChart:
         width: 622
         height: 181
-    themeVariables:
-        xyChart:
 
 ---
 xychart horizontal
