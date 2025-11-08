@@ -3,11 +3,25 @@ When running SVGOs defaults against OXVG's defaults -- which are almost identica
 
 Just running it once yields the following comparison, bringing a 10x improvement overall and 3.5x improvement for the actual optimization. This shows that the main bottleneck of svgo is the cold start of node/bun, reading files, and writing to stdout. If your use case is focused on optimizing many/large files then oxvg is for you! If you're more focused on running optimisation on in-memory svgs, then you'll also see positive improvements in performance if you're willing to consider the tradeoffs.
 
-| provider    | total time | optimisation time |
-| --------    | ---------- | ----------------- |
-| oxvg        | 16.44ms    | 12.08ms           |
-| svgo (node) | 383.36ms   | 89ms              |
-| svgo (bun)  | 222.16ms   | 69ms              |
+```mermaid
+---
+config:
+    xyChart:
+        width: 622
+        height: 181
+    themeVariables:
+        xyChart:
+
+---
+xychart horizontal
+    title "Time cleaning a single file"
+    x-axis ["SVGO (Node)", "SVGO (Bun)", OXVG]
+    y-axis "Time (ms)" 0 --> 400
+    %% Total time
+    bar [383.36, 222.16, 16.44]
+    %% Optimisation time
+    bar [89, 69, 12.08]
+```
 
 These results are based on running the programs on [blobs.svg](https://gitlab.gnome.org/GNOME/gnome-backgrounds/-/blob/main/backgrounds/blobs-d.svg?plain=1).
 
