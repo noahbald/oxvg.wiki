@@ -1,7 +1,5 @@
 # SVG Optimisation
-When running SVGOs defaults against OXVG's defaults -- which are almost identical -- OXVG runs considerably faster.
-
-Just running it once yields the following comparison, bringing a 10x improvement overall and 3.5x improvement for the actual optimization. This shows that the main bottleneck of svgo is the cold start of node/bun, reading files, and writing to stdout. If your use case is focused on optimizing many/large files then oxvg is for you! If you're more focused on running optimisation on in-memory svgs, then you'll also see positive improvements in performance if you're willing to consider the tradeoffs.
+When running SVGO's defaults against OXVG's defaults -- which are almost identical -- OXVG runs considerably faster.
 
 ```mermaid
 ---
@@ -12,25 +10,27 @@ config:
 
 ---
 xychart horizontal
-    title "Time cleaning a single file"
-    x-axis ["SVGO (Node)", "SVGO (Bun)", OXVG]
-    y-axis "Time (ms)" 0 --> 400
-    %% Total time
-    bar [383.36, 222.16, 16.44]
-    %% Optimisation time
-    bar [89, 69, 12.08]
+    title "Average cleaning time (ms) in W3C SVG 1.1 TestSuite"
+    x-axis ["SVGO 4.0.0 (Node)", "SVGO 4.0.0 (Bun)", "SVGCleaner 0.9.6", OXVG]
+    y-axis "Time (ms)" 0 --> 6
+    bar [6.0, 4.9, 2.5, 1.3]
 ```
-
-These results are based on running the programs on [blobs.svg](https://gitlab.gnome.org/GNOME/gnome-backgrounds/-/blob/main/backgrounds/blobs-d.svg?plain=1).
 
 <details>
 <summary>How it's run</summary>
 
 ```nu
-./target/release/oxvg optimise blobs.svg
-node bin/svgo.js blobs.svg -o -
-bun bin/svgo.js blobs.svg -o -
+timeit { ./target/release/oxvg optimise -r -. -o w3c-optimised w3c } | $in / 1139
+glob w3c/**/*.svg | timeit { par-each { ./target/release/svgcleaner $in $"(mktemp).svg" } } | $in / 1139
+timeit { node ./bin/svgo.js -f w3c -r -o w3c-optimised } | $in / 1139
+timeit { bun ./bin/svgo.js -f w3c -r -o w3c-optimised } | $in / 1139
 ```
+
+
+> [!NOTE]
+> 
+> You may notice this produces SVGO results that look quite different to [svgcleaner's](https://github.com/RazrFalcon/svgcleaner?tab=readme-ov-file#cleaning-time).
+> I believe this is because their tests have a separate process for each file, wheras ours is a lot fairer to how SVGO would realistically be used; by using the `-f` and `-r` flags.
 
 </details>
 
