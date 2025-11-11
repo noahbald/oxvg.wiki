@@ -20,7 +20,7 @@ xychart horizontal
     title "Broken files in W3C SVG 1.1 TestSuite"
     x-axis [SVGO, SVGCleaner, OXVG]
     y-axis "Files (#)" 0 --> 1139
-    bar [15, 3, 0]
+    bar [15, 3, 1]
 ```
 
 ```mermaid
