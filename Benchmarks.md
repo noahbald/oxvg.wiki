@@ -1,6 +1,94 @@
 # SVG Optimisation
 When running SVGO's defaults against OXVG's defaults -- which are almost identical -- OXVG runs considerably faster.
 
+## Correctness
+
+Maintaining correctness of SVG documents is important in ensuring OXVG is safe to use for a broad variety of use-cases. We offer two presets for safely optimizing SVGs
+- *default*: Is similar to SVGO's defaults and is safe to use for most SVGs using well-supported features
+- *safe*: Is the same as `default`, but has additional prechecks similar to svgcleaner
+
+```mermaid
+---
+config:
+    xyChart:
+        width: 622
+        height: 181
+        showDataLabel: true
+
+---
+xychart horizontal
+    title "Broken files in W3C SVG 1.1 TestSuite"
+    x-axis [SVGO, SVGCleaner, OXVG]
+    y-axis "Files (#)" 0 --> 1139
+    bar [15, 3, 0]
+```
+
+```mermaid
+---
+config:
+    xyChart:
+        width: 622
+        height: 181
+        showDataLabel: true
+
+---
+xychart horizontal
+    title "Broken files in Oxygen icon theme"
+    x-axis [SVGO, SVGCleaner, OXVG]
+    y-axis "Files (#)" 0 --> 5093
+    bar [59, 0, 0]
+```
+
+<details>
+
+<summary>
+
+How to run tests
+
+</summary>
+
+Follow the instructions in the readme of `packages/correctness/`. In that directory you can set up the optimised files with the following command
+
+```sh
+cargo run optimise -r -. -o optimised/w3c w3c/svg
+```
+
+</details>
+
+## Compression
+
+```mermaid
+---
+config:
+    xyChart:
+        width: 622
+        height: 181
+
+---
+xychart horizontal
+    title "Output size (MB) of W3C SVG 1.1 TestSuite"
+    x-axis [Original, SVGO, SVGCleaner, OXVG]
+    y-axis "Total size (MB)" 0 --> 10
+    bar [10, 5.8, 6.9, 2.4]
+```
+
+```mermaid
+---
+config:
+    xyChart:
+        width: 622
+        height: 181
+
+---
+xychart horizontal
+    title "Output size (MB) of Oxygen icon theme"
+    x-axis [Original, SVGO, SVGCleaner, OXVG]
+    y-axis "Total size (MB)" 0 --> 1200
+    bar [1200, 511, 504, 518]
+```
+
+## Performance
+
 ```mermaid
 ---
 config:
@@ -16,225 +104,33 @@ xychart horizontal
     bar [6.0, 4.9, 2.5, 1.3]
 ```
 
+```mermaid
+---
+config:
+    xyChart:
+        width: 622
+        height: 181
+
+---
+xychart horizontal
+    title "Average cleaning time (ms) in Oxygen icon theme"
+    x-axis ["SVGO 4.0.0 (Node)", "SVGO 4.0.0 (Bun)", "SVGCleaner 0.9.6", OXVG]
+    y-axis "Time (ms)" 0 --> 200
+    bar [196.5, 160.0, 5.5, 55.7]
+```
+
 <details>
 <summary>How it's run</summary>
 
 ```nu
+# NOTE: There are 1139 svg files
 timeit { ./target/release/oxvg optimise -r -. -o w3c-optimised w3c } | $in / 1139
 glob w3c/**/*.svg | timeit { par-each { ./target/release/svgcleaner $in $"(mktemp).svg" } } | $in / 1139
 timeit { node ./bin/svgo.js -f w3c -r -o w3c-optimised } | $in / 1139
 timeit { bun ./bin/svgo.js -f w3c -r -o w3c-optimised } | $in / 1139
 ```
 
-
-> [!NOTE]
-> 
-> You may notice this produces SVGO results that look quite different to [svgcleaner's](https://github.com/RazrFalcon/svgcleaner?tab=readme-ov-file#cleaning-time).
-> I believe this is because their tests have a separate process for each file, wheras ours is a lot fairer to how SVGO would realistically be used; by using the `-f` and `-r` flags.
-
-</details>
-
-# Path parsing & Optimisation
-
-When parsing a detailed [world map](https://www.amcharts.com/lib/3/maps/svg/worldHigh.svg) consider the following comparisons in some off-the-bat benchmarks.
-OXVG was benchmarked using [divan](https://github.com/nvzqz/divan) while SVGO was benchmarked using `console.time`.
-
-Remember to always take benchmarks with a grain of salt. Performance may vary depending on hardware and platform. That being said, as of 12th October 2024, not much effort has been made into optimising OXVG runtime performance, yet we see an average 3.2x improvement.
-
-## OXVG
-
-| test      | fastest | slowest | median | mean   | samples | iters |
-| ----      | ------- | ------- | ------ | ----   | ------- | ----- |
-| parse     | 30 µs   | 96 µs   | 30 µs  | 32 µs  | 100     | 100   |
-| optimise  | 136 µs  | 221 µs  | 136 µs | 141 µs | 100     | 100   |
-| whole svg | 146 ms  | 153 ms  | 147 ms | 147 ms | 100     | 100   |
-
-## SVGO
-
-| test      | fastest | slowest    | median | mean   | samples | iters |
-| ----      | ------- | -------    | ------ | ----   | ------- | ----- |
-| parse     | 68 µs   | 892 µs     | 71 µs  | 81 µs  | 100     | 100   |
-| optimise  | 456 µs  | 3ms 799 µs | 492 µs | 537 µs | 100     | 100   |
-| whole svg | 440 ms  | 605 ms     | 470 ms | 476 ms | 100     | 100   |
-
-## Source code
-
-<details>
-<summary>OXVG benchmark source</summary>
-
-```rs
-/// Create a file at `crates/oxvg_optimiser/benches/path.rs`
-/// Run the command `cargo bench -q -p oxvg_optimiser --profile bench`
-use divan::Bencher;
-
-fn main() {
-    divan::main();
-}
-
-#[divan::bench]
-fn parse(bencher: Bencher) {
-    bencher.bench(|| oxvg_path::Path::parse(PATH));
-}
-
-#[divan::bench]
-fn optimise(bencher: Bencher) {
-    let path = oxvg_path::Path::parse(PATH).unwrap();
-    bencher.bench(|| -> oxvg_path::Path {
-        oxvg_path::convert::run(
-            &path,
-            &oxvg_path::convert::Options::default(),
-            &oxvg_path::convert::StyleInfo::empty(),
-        )
-    });
-}
-
-#[divan::bench]
-fn svg(bencher: Bencher) {
-    use xml5ever::{
-        driver::{parse_document, XmlParseOpts},
-        tendril::TendrilSink,
-    };
-
-    bencher
-        .with_inputs(|| {
-            let job: oxvg_optimiser::Jobs =
-                serde_json::from_str(r#"{ "convertPathData": {} }"#).unwrap();
-            let dom: rcdom::RcDom =
-                parse_document(rcdom::RcDom::default(), XmlParseOpts::default()).one(LARGE_SVG);
-            [(job, dom)]
-        })
-        .bench_values(|[(job, dom)]| job.run(&dom));
-}
-
-/// Using the United Arab Emirates path from https://www.amcharts.com/lib/3/maps/svg/worldHigh.svg
-const PATH = &str = "";
-
-/// Using the world map svg from https://www.amcharts.com/lib/3/maps/svg/worldHigh.svg
-const LARGE_SVG = &str = "";
-```
-
-</details>
-
-<details>
-<summary>SVGO benchmark source</summary>
-
-```js
-/**
- * create a file at /benchmark.js
- * run `node ./benchmark.js`
- * In my case I'm using nushell, an easy way to process the results is as follows
- * ```nu
- * let result = (node ./benchmark.js | lines | parse "{key}: {value}" | update value {|| $in | into duration })
- * # sort results to get fastest/slowest
- * $result | where key == "parse" | sort-by value
- * # get statistical info
- * $result | where key == "parse" | math median
- * $result | where key == "parse" | math avg
- * ```
- *
- * bunjs also produces results around 2x faster than Node
- * ```nu
- * let result = (bun ./benchmark.js err>| lines | parse "[{value}] {key}" | update value {|| $in | into duration })
- * ```
- */
-import { optimize } from './lib/svgo-node.js';
-import { parsePathData } from './lib/path.js';
-import { fn } from './plugins/convertPathData.js';
-
-function main() {
-  for (let i = 0; i < 100; i += 1) {
-    parse();
-    optimise();
-    svg();
-  }
-}
-
-function parse() {
-  console.time('parse');
-  parsePathData(PATH);
-  console.timeEnd('parse');
-}
-
-function optimise() {
-  const {
-    element: { enter },
-  } = fn(
-    { type: 'root', children: [] },
-    { applyTransforms: false, applyTransformsStroked: false },
-  );
-  const node = {
-    type: 'element',
-    name: 'path',
-    attributes: { d: PATH },
-    children: [],
-  };
-  console.time('optimise');
-  enter(node);
-  console.timeEnd('optimise');
-}
-
-function svg() {
-  const config = {
-    plugins: [
-      {
-        name: 'convertPathData',
-        params: {
-          applyTransforms: false,
-          applyTransformsStroked: false,
-        },
-      },
-    ],
-  };
-  console.time('svg');
-  optimize(LARGE_SVG, config);
-  console.timeEnd('svg');
-}
-
-/// Using the United Arab Emirates path from https://www.amcharts.com/lib/3/maps/svg/worldHigh.svg
-const PATH = "";
-
-/// Using the world map svg from https://www.amcharts.com/lib/3/maps/svg/worldHigh.svg
-const LARGE_SVG = ``;
-```
-
-</details>
-
-<details>
-<summary>Hardware</summary>
-
-```log
-                  -`                     noah@archlinux
-                 .o+`                    --------------
-                `ooo/                    OS: Arch Linux x86_64
-               `+oooo:                   Host: G5 KC
-              `+oooooo:                  Kernel: Linux 6.10.10-arch1-1
-              -+oooooo+:                 Uptime: 46 seconds
-            `/:-:++oooo+:                Packages: 1219 (pacman)
-           `/++++/+++++++:               Shell: nushell 0.98.0
-          `/++++++++++++++:              Display (BOE08B3): 1920x1080 @ 144 Hz in 16″
-         `/+++ooooooooooooo/`            DE: GNOME 47.0
-        ./ooosssso++osssssso+`           WM: Mutter (X11)
-       .oossssso-````/ossssss+`          WM Theme: Adwaita
-      -osssssso.      :ssssssso.         Theme: Adwaita [GTK2/3/4]
-     :osssssss/        osssso+++.        Icons: Adwaita [GTK2/3/4]
-    /ossssssss/        +ssssooo/-        Font: Atkinson Hyperlegible (13pt) [GTK2/3/4]
-  `/ossssso+/:-        -:/+osssso+-      Cursor: Adwaita (24px)
- `+sso+:-`                 `.-/+oso:     Terminal: zellij 0.40.1
-`++:.                           `-/+/    CPU: Intel(R) Core(TM) i5-10500H (12) @ 4.50 GHz
-.`                                 `/    GPU 1: NVIDIA GeForce RTX 3060 Mobile / Max-Q
-                                         GPU 2: Intel UHD Graphics @ 1.05 GHz [Integrated]
-                                         Memory: 4.34 GiB / 15.32 GiB (28%)
-                                         Swap: 0 B / 4.00 GiB (0%)
-                                         Disk (/): 328.10 GiB / 475.94 GiB (69%) - btrfs
-                                         Local IP (wlan0): 192.168.1.62/24
-                                         Battery (BAT): 95% [Discharging]
-                                         Locale: en_US.UTF-8
-
-> node --version
-v20.15.0
-
-> cargo --version
-cargo 1.79.0 (ffa9cf99a 2024-06-03)
-```
+You may notice this produces SVGO results that look quite different to [svgcleaner's](https://github.com/RazrFalcon/svgcleaner?tab=readme-ov-file#cleaning-time).
+I believe this is because their tests launch a separate Node process for each file, whereas ours is a lot fairer to how SVGO would realistically be used; by using the `-f` and `-r` flags.
 
 </details>
