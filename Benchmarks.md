@@ -84,7 +84,7 @@ xychart horizontal
     title "Output size (MB) of Oxygen icon theme"
     x-axis [Original, SVGO, SVGCleaner, OXVG]
     y-axis "Total size (MB)" 0 --> 1200
-    bar [1200, 511, 504, 501]
+    bar [1200, 511, 504, 515]
 ```
 
 ## Performance
