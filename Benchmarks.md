@@ -84,7 +84,7 @@ xychart horizontal
     title "Output size (MB) of Oxygen icon theme"
     x-axis [Original, SVGO, SVGCleaner, OXVG]
     y-axis "Total size (MB)" 0 --> 1200
-    bar [1200, 511, 504, 518]
+    bar [1200, 511, 504, 501]
 ```
 
 ## Performance
@@ -116,14 +116,14 @@ xychart horizontal
     title "Average cleaning time (ms) in Oxygen icon theme"
     x-axis ["SVGO 4.0.0 (Node)", "SVGO 4.0.0 (Bun)", "SVGCleaner 0.9.6", OXVG]
     y-axis "Time (ms)" 0 --> 200
-    bar [196.5, 160.0, 5.5, 55.7]
+    bar [196.5, 160.0, 5.5, 34.6]
 ```
 
 <details>
 <summary>How it's run</summary>
 
 ```nu
-# NOTE: There are 1139 svg files
+# NOTE: There are 1139 w3c files and 5093 oxygen files
 timeit { ./target/release/oxvg optimise -r -. -o w3c-optimised w3c } | $in / 1139
 glob w3c/**/*.svg | timeit { par-each { ./target/release/svgcleaner $in $"(mktemp).svg" } } | $in / 1139
 timeit { node ./bin/svgo.js -f w3c -r -o w3c-optimised } | $in / 1139
