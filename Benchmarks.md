@@ -18,9 +18,9 @@ config:
 ---
 xychart horizontal
     title "Broken files in W3C SVG 1.1 TestSuite"
-    x-axis [SVGO, SVGCleaner, OXVG]
+    x-axis [SVGO, SVGCleaner, OXVG (default), OXVG (safe)]
     y-axis "Files (#)" 0 --> 1139
-    bar [15, 3, 1]
+    bar [15, 3, 3, 2]
 ```
 
 ```mermaid
