@@ -69,7 +69,7 @@ xychart horizontal
     title "Output size (MB) of W3C SVG 1.1 TestSuite"
     x-axis [Original, SVGO, SVGCleaner, OXVG]
     y-axis "Total size (MB)" 0 --> 10
-    bar [10, 5.8, 6.9, 2.4]
+    bar [10, 5.8, 6.9, 5.2]
 ```
 
 ```mermaid
