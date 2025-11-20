@@ -101,7 +101,7 @@ xychart horizontal
     title "Average cleaning time (ms) in W3C SVG 1.1 TestSuite"
     x-axis ["SVGO 4.0.0 (Node)", "SVGO 4.0.0 (Bun)", "SVGCleaner 0.9.6", OXVG]
     y-axis "Time (ms)" 0 --> 6
-    bar [6.0, 4.9, 2.5, 1.3]
+    bar [6.0, 4.9, 2.5, 1.0]
 ```
 
 ```mermaid
@@ -116,7 +116,7 @@ xychart horizontal
     title "Average cleaning time (ms) in Oxygen icon theme"
     x-axis ["SVGO 4.0.0 (Node)", "SVGO 4.0.0 (Bun)", "SVGCleaner 0.9.6", OXVG]
     y-axis "Time (ms)" 0 --> 200
-    bar [196.5, 160.0, 5.5, 34.6]
+    bar [196.5, 160.0, 5.5, 31.8]
 ```
 
 <details>
