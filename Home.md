@@ -19,7 +19,7 @@ For use as a library, please refer to their [respective docs](https://crates.io/
   - [Manually Download](https://github.com/noahbald/oxvg)
   - Package manager (e.g. `brew`, `pacman`, `scoop`, etc)
 - [Contributing](https://github.com/noahbald/oxvg/wiki/Contributing)
-  - Architecture
+  - [Architecture](https://github.com/noahbald/oxvg/wiki/Architecture)
   - Vision
   - Community
 
