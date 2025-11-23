@@ -26,29 +26,15 @@ stateDiagram-v2
     note left of join_state
       parsers build to common tree representation
     end note
-stateDiagram-v2
-  [*] --> Parse
-
-  state fork_state <<fork>> {
-    Parse --> fork_state
-    fork_state --> markup5ever
-    fork_state --> roxmltree
-
-    state join_state <<join>>
-    markup5ever --> join_state
-    roxmltree --> join_state
-    join_state --> Process
-  
-  Process --> [*]
 
     join_state --> Process
 
-  note right of Process
-    processors visit and may may manipulate the tree
-  end note
+    note right of Process
+      processors visit and may may manipulate the tree
+    end note
 
-  Process --> Output
-  Output --> [*]
+    Process --> Output
+    Output --> [*]
 ```
 
 OXVG will process documents in three phases
@@ -71,3 +57,53 @@ There are three planned processors
 - Optimiser, in `oxvg_optimiser`, to shrink an SVG document
 - Linter, in `oxvg_lint`, to report errors to stdout or lang-server
 - Actions, in `oxvg_actions`, to process commands sent by an editor to manipulate the document
+
+# Binary
+
+The binary is defined in `crates/oxvg/` and allows a user to invoke OXVG's features from the CLI.
+
+## Ideals
+
+- Unix Philosophy. Each command should "do one thing"
+- Ease of use. Each command can break "do one thing" within reason (e.g. for walking directories)
+
+## Overview
+
+### Individual features
+
+These are the individual features that can be invoked by a command. The planned features are as follows
+
+1. Optimise
+2. Format
+3. Lint
+4. Actions
+5. TUI/Editor
+
+### Common features
+
+These are the features that may be shared between commands
+
+1. Walking directories
+2. Config loading
+
+# Developing
+
+All development should handled through `cargo` for crates and `pnpm` for packages.
+
+## Essential Dependencies
+
+The following dependencies are essential to the OXVG binary
+
+1. lightningcss & cssparser for stylesheets and presentation attributes
+2. roxmltree/markup5ever for parsing
+3. selectors for querying styles
+4. typed-arena for tree allocations
+
+The following dependencies are essential for the NAPI package
+
+1. napi for linking node to rust libraries
+
+The following dependencies are essential for the WASM package
+
+1. wasm-bindgen for compiling rust libraries to wasm
+2. tsify for typescript codegen
