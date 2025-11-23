@@ -48,7 +48,7 @@ OXVG will process documents in three phases
 There are two main parts to the representation of an SVG
 
 - AST, in `oxvg_ast` which represents the tree of nodes in an SVG document
-- Collections, in `oxvg_ast`, which represents the different types of elements, attributes, and data in an SVG document
+- Collections, in `oxvg_collections`, which represents the different types of elements, attributes, and data in an SVG document
 
 ## Processors
 
