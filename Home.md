@@ -18,7 +18,7 @@ For use as a library, please refer to their [respective docs](https://crates.io/
 - Distributions
   - [Manually Download](https://github.com/noahbald/oxvg)
   - Package manager (e.g. `brew`, `pacman`, `scoop`, etc)
-- Contributing
+- [Contributing](https://github.com/noahbald/oxvg/wiki/Contributing)
   - Architecture
   - Vision
   - Community
