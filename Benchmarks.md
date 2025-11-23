@@ -130,7 +130,11 @@ timeit { node ./bin/svgo.js -f w3c -r -o w3c-optimised } | $in / 1139
 timeit { bun ./bin/svgo.js -f w3c -r -o w3c-optimised } | $in / 1139
 ```
 
-You may notice this produces SVGO results that look quite different to [svgcleaner's](https://github.com/RazrFalcon/svgcleaner?tab=readme-ov-file#cleaning-time).
-I believe this is because their tests launch a separate Node process for each file, whereas ours is a lot fairer to how SVGO would realistically be used; by using the `-f` and `-r` flags.
+You may notice this produces SVGO results that look proportionally different to [svgcleaner's](https://github.com/RazrFalcon/svgcleaner?tab=readme-ov-file#cleaning-time).
+I believe this may be because their tests launch a separate Node process for each file, whereas ours is a lot fairer to how SVGO would realistically be used; by using the `-f` and `-r` flags.
+
+Timings may differ machine to machine, so consider testing on your own device before committing to a decision!
+
+These results are not statistically pure; they are based off a single run of the commands specified above.
 
 </details>
