@@ -1,3 +1,10 @@
+OXVG aims to be competitive in the following areas.
+
+- Correctness
+- Compression
+- Performance
+- Distribution
+
 # SVG Optimisation
 When running SVGO's defaults against OXVG's defaults -- which are almost identical -- OXVG runs considerably faster.
 
@@ -138,3 +145,15 @@ Timings may differ machine to machine, so consider testing on your own device be
 These results are not statistically pure; they are based off a single run of the commands specified above.
 
 </details>
+
+# Distribution
+
+Distribution competes primarily in portability and size. By being portable, OXVG can be useful for people in as many environments as possible. By being small, OXVG can be cheaper to include as a dependency.
+
+| Program      | Portability               | Size (Binary) | Size (Node) | Size (Web/WASM) |
+| -            | -                         | -             | -           | -               |
+| OXVG         | Binary, Cargo, Node, Wasm | 19.8MB        | 11.5MB      | 17.8MB          |
+| svg-cleaner  | Binary, Cargo             | 1.7MB         | N/A         | N/A             |
+| SVGO         | Node, Web                 | N/A           | 1.45MB      | 0.8MB           |
+
+As you can see, OXVG is currently ahead in portability but far behind in size. As OXVG matures we'll explore ways to shrink the build size and hopefully get ahead of the others.
