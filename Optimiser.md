@@ -38,17 +38,6 @@ oxvg optimise svgs/ -r -o output/
 oxvg optimise svgs/ -r -o output/ -.
 ```
 
-## Configuration
-oxvg can also be configured by using a configuration file. To output your current config (or default) you can run the following.
-
-```sh
-oxvg optimise --config
-```
-
-oxvg will look in one of two places for a configuration
-- `./oxvgrc.json` within your current-working-directory; or
-- `oxvg/config.json` within [etcetera's base strategy](https://github.com/lunacookies/etcetera?tab=readme-ov-file#strategies) (e.g. `~/.config/oxvg/config.json`).
-
 # SVGO Parity
 
 There are some differences to SVGO driven both by the limitation and advantages of writing such a library natively. Some notable differences are as follows.
