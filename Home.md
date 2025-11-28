@@ -20,7 +20,7 @@ For use as a library, please refer to their [respective docs](https://crates.io/
   - Package manager (e.g. `brew`, `pacman`, `scoop`, etc)
 - [Contributing](https://github.com/noahbald/oxvg/wiki/Contributing)
   - [Architecture](https://github.com/noahbald/oxvg/wiki/Architecture)
-  - Vision
+  - [Vision](https://github.com/noahbald/oxvg/wiki/Vision)
   - Community
 
 # Usage
