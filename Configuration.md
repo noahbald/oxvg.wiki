@@ -10,6 +10,9 @@ The available options for configuration are detailed in the [`Config`](https://d
 
 To output your current config (or default) you can run the following.
 
+> [!WARNING]
+> This command will eventually be moved to `oxvg --config`
+
 ```sh
 oxvg optimise --config
 ```
