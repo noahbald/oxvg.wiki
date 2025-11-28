@@ -37,16 +37,16 @@ There are some features that OXVG will *not* provide, by merit of them being too
 
 As well as providing the primary features expressed in the vision, we also hope to dogfood the project to understand which areas the project needs to focus. I'd like to deliver a low-level modal design editor created using OXVG.
 
-- *Modal:* In the same vein as modal text-editors, to allow editing SVG files without being tied to a mouse
+- **Modal:** In the same vein as modal text-editors, to allow editing SVG files without being tied to a mouse
   - Editing, Visual, Command, Macro, etc modes
-- *Discoverable:* Should contextually display available elements and attributes based on the SVG spec.
-- *Analog:* Should be an analog rather than an abstraction over OXVG
+- **Discoverable:** Should contextually display available elements and attributes based on the SVG spec.
+- **Analog:** Should be an analog rather than an abstraction over OXVG
   - History is represented as a set of `actions` upon the original SVG
   - UI interactions commit an `action` to history
   - Commands and macros can be created as `actions`
   - Node tree should be displayed that matches the SVG representation
   - Editor info such as history and state should be saveable directly into the SVG
-- *Visual:* A preview of the SVG should be displayed 
+- **Visual:** A preview of the SVG should be displayed 
 
 ## TUI
 
