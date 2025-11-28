@@ -61,7 +61,7 @@ There are currently no official editor distributions, but contributions to add e
 name = "svg"
 scope = "source.svg"
 file-types = ["svg"]
-grammar = "svg"
+grammar = "xml"
 language-servers = ["oxvg"]
 formatter = { command = "oxvg", args = ["format"] }
 auto-format = true
