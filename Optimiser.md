@@ -7,6 +7,9 @@ It has three main concerns it aims to best the competition in
 
 # Usage
 
+> [!TIP]
+> You can try out OXVG right in your browser using [OXVGUI](https://oxvgui.jonasgeiler.com/), a simple web-based playground built by [Jonas Geiler (@jonasgeiler)](https://github.com/jonasgeiler).
+
 If you're coming from SVGO, using OXVG should be familiar. However, in an effort to be safer and simpler to use OXVG by default works under the following constraint.
 - Do one thing well (i.e. the Unix Philosophy)
 - Dry-run by default (i.e. do nothing by default)
