@@ -69,6 +69,7 @@ To build crates, you can run `cargo build`; and to build packages, you can run `
 - Keep non-essential dependencies behind feature flags
 - Use `log` for debugging messages that will be omitted in release compilations
 - Use `cargo bloat` for finding large functions
+- Use `cargo tree` for finding unexpected dependencies
 - Use `-Zprint-type-sizes` for finding large types (which I assume affect the size of `match <enum>`)
   - Large types can be `Box`-ed to the heap, if it has little/no effect on runtime performance
 
