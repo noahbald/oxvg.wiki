@@ -157,3 +157,4 @@ Distribution competes primarily in portability and size. By being portable, OXVG
 | SVGO         | Node, Web                 | N/A           | 1.45MB      | 0.8MB           |
 
 As you can see, OXVG is currently ahead in portability but far behind in size. As OXVG matures we'll explore ways to shrink the build size and hopefully get ahead of the others.
+For now though, we're keeping size in mind, but focusing on making OXVG useful.
