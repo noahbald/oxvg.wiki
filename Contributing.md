@@ -53,3 +53,25 @@ If you have an idea, question, or something to show off then you can create a [d
 If you want to get in touch with a maintainer, the best way to do so is to join the [discord](https://discord.gg/9RudZ7kTGH). You can also reach out to a maintainer by email if you prefer to keep a conversation private.
 
 If you want to get in touch regarding an issue or discussion the best way to do so is through GitHub, so that users can easily search and discover them if they also have the same questions.
+
+# Contributing code
+
+## Building
+
+All build steps can be completed using either `cargo` or `pnpm`.
+
+To build crates, you can run `cargo build`; and to build packages, you can run `pnpm run build`.
+
+### Maintenance
+
+#### Reducing binary sizes
+
+- Keep non-essential dependencies behind feature flags
+- Use `log` for debugging messages that will be omitted in release compilations
+- Use `cargo bloat` for finding large functions
+- Use `-Zprint-type-sizes` for finding large types (which I assume affect the size of `match <enum>`)
+  - Large types can be `Box`-ed to the heap, if it has little/no effect on runtime performance
+
+Resources
+- [*Zeforschen*: Optimising Rust binary size](https://zerforschen.plus/posts/tiny-binaries-rust/)
+- [*Johnthagen*: Minimizing Rust Binary Size](https://github.com/johnthagen/min-sized-rust#optimize-libstd-with-xargo)
