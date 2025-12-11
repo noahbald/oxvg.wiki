@@ -38,7 +38,7 @@ oxvg optimise svgs/ -r -o
 oxvg optimise svgs/ -r -o output/
 
 # Read and optimise many files and directories to a new location, including hidden files
-oxvg optimise svgs/ -r -o output/ -.
+oxvg optimise svgs/ -r -o output/ -. --no-ignore
 ```
 
 # SVGO Parity
