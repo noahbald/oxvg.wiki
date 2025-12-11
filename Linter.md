@@ -6,10 +6,10 @@ The linter analyses an SVG document to find and report problems with the documen
 - [x] no-unknown-attributes: reports attributes that don't belong to it's element's content model
 - [x] no-deprecated: reports elements and attributes that will be removed in SVG 2
 - [x] no-default-attributes: reports attributes that match their default value
-- [ ] no-xlink: reports attributes in the xlink namespace
-- [ ] unused-id: reports ids unreferences by styles, urls, etc.
-- [ ] unused-xmlns: reports xmlns declarations that are unused
-- [ ] invalid-attributes: reports attribute with invalid values
+- [x] no-xlink: reports attributes in the xlink namespace
+- [x] unused-id: reports ids unreferences by styles, urls, etc.
+- [x] unused-xmlns: reports xmlns declarations that are unused
+- [x] invalid-attributes: reports attribute with invalid values
 - [ ] missing-xmlns: reports documents that are missing an svg xmlns
 - [ ] missing-expected-attributes: reports elements missing an important attribute
 
