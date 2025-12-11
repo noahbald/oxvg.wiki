@@ -76,3 +76,26 @@ To build crates, you can run `cargo build`; and to build packages, you can run `
 Resources
 - [*Zeforschen*: Optimising Rust binary size](https://zerforschen.plus/posts/tiny-binaries-rust/)
 - [*Johnthagen*: Minimizing Rust Binary Size](https://github.com/johnthagen/min-sized-rust#optimize-libstd-with-xargo)
+
+## Specs & Sources of truth
+
+Behavior should be a best effort to follow the SVG 1.1 and SVG 2 spec. Any deviations should be pointed out in documentation and comments. Where the two specs conflict, SVG 2 should be preferred.
+
+### Human Readable
+
+These resources are informative specs and can be used to guide development
+
+- [SVG 1.1 Element Index](https://www.w3.org/TR/2011/REC-SVG11-20110816/eltindex.html)
+- [SVG 1.1 Attribute Index](https://www.w3.org/TR/2011/REC-SVG11-20110816/attindex.html)
+- [SVG 1.1 Property Index](https://www.w3.org/TR/2011/REC-SVG11-20110816/propidx.html)
+- [SVG 2 Element Index](https://svgwg.org/svg2-draft/eltindex.html)
+- [SVG 2 Attribute Index](https://svgwg.org/svg2-draft/attindex.html)
+- [SVG 2 Property Index](https://svgwg.org/svg2-draft/propidx.html)
+
+### Computer Readable
+
+These resources can be used for codegen
+
+- [SVG 1.1 Definitions](https://github.com/w3c/svgwg/blob/main/specs/integration/master/definitions-SVG11.xml)
+- [SVG 2 Definitions](https://github.com/w3c/svgwg/blob/main/master/definitions.xml)
+- [VNU Definitions](https://github.com/validator/validator/tree/main/src/nu/validator/localentities/files)
