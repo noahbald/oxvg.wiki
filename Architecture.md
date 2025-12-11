@@ -58,6 +58,19 @@ There are three planned processors
 - Linter, in `oxvg_lint`, to report errors to stdout or lang-server
 - Actions, in `oxvg_actions`, to process commands sent by an editor to manipulate the document
 
+## Parallelisation
+
+What can be parellelised should be parallelised to achieve high performance. Threads should be used for dividing operations and async for handling non-blocking io.
+
+| Process                | Threadable/Asyncable?        | Threaded/Async? |
+| -                      | -                            | -               |
+| Walking                | Threadable                   | Threaded        |
+| Visitor                | Threadable (when immutable)  | No              |
+| Optimisation Jobs      | No (Mutates shared document) | No              |
+| Linting attribute list | Threadable                   | Threaded        |
+| Linting elements       | Threadable                   | No              |
+| Linting LSP            | Asyncable                    | Async           |
+
 # Binary
 
 The binary is defined in `crates/oxvg/` and allows a user to invoke OXVG's features from the CLI.
