@@ -39,7 +39,7 @@ oxvg lint check svgs/
 oxvg lint check svgs/ -r
 
 # Read and report many files and directories to stdout, including hidden files
-oxvg lint check svgs/ -r -.
+oxvg lint check svgs/ -r -. --no-ignore
 ```
 
 ## Serve
