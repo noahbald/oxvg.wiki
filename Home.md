@@ -39,6 +39,7 @@ Usage: oxvg <COMMAND>
 Commands:
   optimise  Optimise SVG documents
   format    Format SVG documents
+  lint      Lint SVG documents
   help      Print this message or the help of the given subcommand(s)
 
 Options:
