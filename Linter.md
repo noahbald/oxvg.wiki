@@ -10,8 +10,7 @@ The linter analyses an SVG document to find and report problems with the documen
 - [x] unused-id: reports ids unreferences by styles, urls, etc.
 - [x] unused-xmlns: reports xmlns declarations that are unused
 - [x] invalid-attributes: reports attribute with invalid values
-- [ ] missing-xmlns: reports documents that are missing an svg xmlns
-- [ ] missing-expected-attributes: reports elements missing an important attribute
+- [ ] missing-expected-attributes: reports elements missing a required attribute
 
 # Usage
 
