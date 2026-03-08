@@ -11,7 +11,7 @@ For use as a library, please refer to their [respective docs](https://crates.io/
 - Features
   - [Optimiser](https://github.com/noahbald/oxvg/wiki/Optimiser)
   - [Formatter](https://github.com/noahbald/oxvg/wiki/Formatter)
-  - Transformer
+  - [Actions](https://github.com/noahbald/oxvg/wiki/Actions)
   - [Linter](https://github.com/noahbald/oxvg/wiki/Linter)
 - [Rust Libraries](https://crates.io/users/noahbald)
 - [NPM Libraries](https://www.npmjs.com/~oxvg)
