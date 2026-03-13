@@ -123,38 +123,38 @@ enum IssueType {
   <!-- List of actions to be handled by the client -->
   <oxvg:ui>
     <oxvg:dialog>Hello, world!</oxvg:dialog>
-	<oxvg:clipboard>Lorem ipsum</oxvg:clipboard>
+    <oxvg:clipboard>Lorem ipsum</oxvg:clipboard>
   </oxvg:ui>
   <!-- Info applicable to the selected element(s) -->
   <oxvg:info>
-	<!-- List of child elements that can be set -->
+    <!-- List of child elements that can be set -->
     <oxvg:content-model>
-	  <oxvg:category oxvg:id="Animation">
-	    <oxvg:element-id oxvg:id="Animate" />
-	    <!-- ... -->
-	  </oxvg:category>
-	  <oxvg:element-id oxvg:id="a" />
+      <oxvg:category oxvg:id="Animation">
+        <oxvg:element-id oxvg:id="Animate" />
+        <!-- ... -->
+      </oxvg:category>
+      <oxvg:element-id oxvg:id="a" />
     </oxvg:content-model>
-	<!-- List of attributes that can be set -->
-	<oxvg:attributes>
-	  <oxvg:group oxvg:id="aria">
-	    <oxvg:attr oxvg:id="AriaActiveDescendant" oxvg:type="IDReference" />
-		<!-- ... -->
-	  </oxvg:group>
-	  <oxvg:attr oxvg:id="XText" oxvg:type="input" oxvg:value="0" />
-	  <oxvg:attr oxvg:id="YText" oxvg:type="input" oxvg:value="hi" oxvg:invalid />
-	</oxvg:attributes>
+    <!-- List of attributes that can be set -->
+    <oxvg:attributes>
+      <oxvg:group oxvg:id="aria">
+        <oxvg:attr oxvg:id="AriaActiveDescendant" oxvg:type="IDReference" />
+        <!-- ... -->
+      </oxvg:group>
+      <oxvg:attr oxvg:id="XText" oxvg:type="input" oxvg:value="0" />
+      <oxvg:attr oxvg:id="YText" oxvg:type="input" oxvg:value="hi" oxvg:invalid="" />
+    </oxvg:attributes>
   </oxvg:info>
   <!-- List of selections by allocation-id -->
-  <oxvg:selection ids="1" />
+  <oxvg:selection oxvg:ids="1" />
   <!-- Elements selected at last `copy` command -->
   <oxvg:clipboard>
     <text>Hello, world!</text>
   </oxvg:clipboard>
   <!-- Elements with SVG violations -->
   <oxvg:issues>
-    <oxvg:issue type="unknown-element" id="1" name="foo" />
-    <oxvg:issue type="unknown-attr" id="1" name="bar" />
+    <oxvg:issue oxvg:type="unknown-element" oxvg:id="1" oxvg:name="foo" />
+    <oxvg:issue oxvg:type="unknown-attr" oxvg:id="1" oxvg:name="bar" />
   </oxvg:issues>
 </oxvg:state>
 ```
