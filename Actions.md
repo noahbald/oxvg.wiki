@@ -118,7 +118,9 @@ enum IssueType {
 <oxvg:state>
   <!-- List of actions applied to the source document -->
   <oxvg:history>
-    <oxvg:action id="Select" arg0="#main" />
+    <oxvg:action oxvg:id="Select">
+      <oxvg:arg>#main</oxvg:arg>
+    </oxvg:action>
   </oxvg:history>
   <!-- List of actions to be handled by the client -->
   <oxvg:ui>
