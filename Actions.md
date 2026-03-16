@@ -130,7 +130,8 @@ enum IssueType {
   <!-- List of selections by allocation-id -->
   <!-- Info applicable to the selected element(s) -->
   <oxvg:selection oxvg:ids="1">
-    <!-- List of child elements that can be set -->
+    <oxvg:element-id oxvg:id="a" />
+    <!-- List of shared data points that can be set -->
     <oxvg:content-model>
       <oxvg:category oxvg:id="Animation">
         <oxvg:element-id oxvg:id="Animate" />
