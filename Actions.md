@@ -127,8 +127,9 @@ enum IssueType {
     <oxvg:dialog>Hello, world!</oxvg:dialog>
     <oxvg:clipboard>Lorem ipsum</oxvg:clipboard>
   </oxvg:ui>
+  <!-- List of selections by allocation-id -->
   <!-- Info applicable to the selected element(s) -->
-  <oxvg:info>
+  <oxvg:selection oxvg:ids="1">
     <!-- List of child elements that can be set -->
     <oxvg:content-model>
       <oxvg:category oxvg:id="Animation">
@@ -146,9 +147,7 @@ enum IssueType {
       <oxvg:attr oxvg:id="XText" oxvg:type="input" oxvg:value="0" />
       <oxvg:attr oxvg:id="YText" oxvg:type="input" oxvg:value="hi" oxvg:invalid="" />
     </oxvg:attributes>
-  </oxvg:info>
-  <!-- List of selections by allocation-id -->
-  <oxvg:selection oxvg:ids="1" />
+  </oxvg:selection>
   <!-- Elements selected at last `copy` command -->
   <oxvg:clipboard>
     <text>Hello, world!</text>
