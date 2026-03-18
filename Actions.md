@@ -10,10 +10,39 @@ Actions are intended to be a set of commands that can be used by a scripting lan
 - **Pure SVG**: Actions reflect what is achievable purely through SVG and doesn't include advanced graphics manipulation beyond that.
 - **Headless**: Actions do as much as possible without depending on the box-model/rendering.
 
+## Usage
 
-## Integration
+Actions are usable from the CLI and will take a set of actions to produce a transformed SVG document.
 
-Actions will be completely self-contained within OXVG. An application can pass an SVG to OXVG with a list of actions. OXVG will then respond with an SVG containing an `oxvg:state` element for selections, history, state, etc.
+```sh
+cat my-file.svg | oxvg action -- -select #main -delete > my-file.transformed.svg
+```
+
+Actions can also be used to get info regarding the document's state.
+
+```sh
+cat my-file.svg | oxvg action --derive-state -- -select path
+cat my-file.transformed.svg | oxvg action --derive-state
+```
+```jsonc
+{
+  "history": [{ "type": "Select", "arg0": "path" }],
+  "selection": [10],
+  "info": {
+    "elementId": "Path",
+    "contentModel": { /* ... */ },
+    "attributes": { /* ... */ },
+  },
+  "issues": [
+    { "type": "UnknownAttr", "selected": 10, "name": "path" },
+    { "type": "UnknownElement", selected: 10, "name": "path" }
+  ]
+}
+```
+
+### SVG Output
+
+Actions will be completely self-contained within OXVG. An application can pass an SVG to OXVG with a list of actions. OXVG will then respond with a transformed SVG attached with an `oxvg:state` element for selections, history, state, etc.
 
 ## Actions
 
@@ -40,7 +69,7 @@ Action interfaces here will be outlined as follows
 
 ### Responses
 
-After all specified actions are completed, a response will be generated containing an `oxvg:state` element at the end of the document. The state should be treated as a read-only specification of information that the client can use to display information to the user.
+After all specified actions are completed, a response will be generated containing an `oxvg:state` element at the end of the document. The state should be treated as a read-only specification of information that the client can use to display information to the user. OXVG provides utilities to derive additional state information.
 
 The state has a shape similar to the following.
 
@@ -51,14 +80,16 @@ struct State {
   history: Vec<Action>,
   /// List of actions to be handled by the client 
   ui: Vec<UIAction>,
-  /// Info applicable to the selected element(s)
-  info: Info,
   /// List of selections by allocation ID
   selection: Vec<usize>,
   /// Elements selected at last `copy` command
   clipboard: Vec<Node>,
-  /// Elements with SVG violations
-  issues: Vec<Issue>,
+}
+
+enum Action {
+  Select(String),
+  Delete,
+  // ...etc as described below
 }
 
 enum UIAction {
@@ -68,49 +99,6 @@ enum UIAction {
   Clipboard { content: String },
   /// Form to be completed by the user to apply to the next action.
   Form { fields: Vec<Field>, target: Action },
-}
-
-struct Info {
-  content_model: Vec<ContentModel>,
-  attributes: Vec<AttrModel>,
-  text: Option<String>,
-}
-
-enum ContentModel {
-  Category {
-    id: ElementCategory,
-    elements: Vec<Element>,
-  },
-  Element(Element),
-}
-
-enum AttrModel {
-  Group {
-    id: AttributeGroup,
-    attrs: Vec<Attr>,
-  },
-  Attr(Attr),
-}
-
-struct Element {
-  id: ElementId,
-}
-
-struct Attr {
-  id: AttrId,
-  type: ContentType,
-}
-
-struct Issue {
-	type: IssueType,
-	id: ElementId,
-	name: String,
-}
-
-enum IssueType {
-	UnknownElement,
-	UnknownAttribute,
-	name: String,
 }
 ```
 
@@ -125,39 +113,14 @@ enum IssueType {
   <!-- List of actions to be handled by the client -->
   <oxvg:ui>
     <oxvg:dialog>Hello, world!</oxvg:dialog>
-    <oxvg:clipboard>Lorem ipsum</oxvg:clipboard>
+    <oxvg:clipboard>&lt;text&gt;Hello, world!&lt;/text&gt;</oxvg:clipboard>
   </oxvg:ui>
   <!-- List of selections by allocation-id -->
-  <!-- Info applicable to the selected element(s) -->
-  <oxvg:selection oxvg:ids="1">
-    <oxvg:element-id oxvg:id="a" />
-    <!-- List of shared data points that can be set -->
-    <oxvg:content-model>
-      <oxvg:category oxvg:id="Animation">
-        <oxvg:element-id oxvg:id="Animate" />
-        <!-- ... -->
-      </oxvg:category>
-      <oxvg:element-id oxvg:id="a" />
-    </oxvg:content-model>
-    <!-- List of attributes that can be set -->
-    <oxvg:attributes>
-      <oxvg:group oxvg:id="aria">
-        <oxvg:attr oxvg:id="AriaActiveDescendant" oxvg:type="IDReference" />
-        <!-- ... -->
-      </oxvg:group>
-      <oxvg:attr oxvg:id="XText" oxvg:type="input" oxvg:value="0" />
-      <oxvg:attr oxvg:id="YText" oxvg:type="input" oxvg:value="hi" oxvg:invalid="" />
-    </oxvg:attributes>
-  </oxvg:selection>
+  <oxvg:selection oxvg:ids="1" />
   <!-- Elements selected at last `copy` command -->
   <oxvg:clipboard>
     <text>Hello, world!</text>
   </oxvg:clipboard>
-  <!-- Elements with SVG violations -->
-  <oxvg:issues>
-    <oxvg:issue oxvg:type="unknown-element" oxvg:id="1" oxvg:name="foo" />
-    <oxvg:issue oxvg:type="unknown-attr" oxvg:id="1" oxvg:name="bar" />
-  </oxvg:issues>
 </oxvg:state>
 ```
 
@@ -169,7 +132,7 @@ HTML elements may also be given attributes, which can be used for styling or dis
 
 ### The Global Action
 
-After OXVG actions parses an SVG, it will initialise the document with annotations using `oxvg` namespaced elements and attributes.
+After OXVG acts upon an SVG, it will apply any state that it's set by embedding it in the document.
 
 ```svg
 <!-- input -->
@@ -180,18 +143,11 @@ After OXVG actions parses an SVG, it will initialise the document with annotatio
 <!-- output -->
 <svg xmlns:oxvg="oxvg.noahwbaldwin.me">
   <path d="M 0 0" />
-  <oxvg:state />
+  <oxvg:state>
+    <selection ids="1" />
+  </oxvg:state>
 </svg>
 ```
-
-If there is already a state, the initialisation action will always do the following
-
-- Clear any already set `oxvg:ui` data
-- Clear any already set `oxvg:info` data to match the latest selection. `oxvg:info` will then be set again once all actions are completed.
-
-Once all actions are completed, it will then do the following
-- Update `oxvg:selections` to match new allocation IDs
-- Update `oxvg:selected` for each SVG element
 
 > [!NOTE]
 > The allocation ID will always be the index of the node within the document in a DFS traversal. As long as modifications to the document are handled via OXVG, the state will match these IDs.
@@ -510,6 +466,7 @@ Removes all `oxvg` prefixed and unknown data from the document.
 #### Select
 
 Selects elements in the document by some given query selector by setting `oxvg:selected` on each element and setting `oxvg:state > oxvg:selections`.
+Selections are always applied from the root element (i.e. the document).
 
 ```
 .select(<STRING|ALLOCATION-ID>) -> history, selection
