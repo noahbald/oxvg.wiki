@@ -15,7 +15,7 @@ Actions are intended to be a set of commands that can be used by a scripting lan
 Actions are usable from the CLI and will take a set of actions to produce a transformed SVG document.
 
 ```sh
-cat my-file.svg | oxvg action -- -select #main -delete > my-file.transformed.svg
+cat my-file.svg | oxvg action -- -select "#main" -delete > my-file.transformed.svg
 ```
 
 Actions can also be used to get info regarding the document's state.
@@ -35,7 +35,7 @@ cat my-file.transformed.svg | oxvg action --derive-state
   },
   "issues": [
     { "type": "UnknownAttr", "selected": 10, "name": "path" },
-    { "type": "UnknownElement", selected: 10, "name": "path" }
+    { "type": "UnknownElement", "selected": 10, "name": "path" }
   ]
 }
 ```
