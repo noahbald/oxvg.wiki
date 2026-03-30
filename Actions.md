@@ -472,6 +472,14 @@ Selections are always applied from the root element (i.e. the document).
 .select(<STRING|ALLOCATION-ID>) -> history, selection
 ```
 
+#### Select More
+
+Like "Select", but keeps the previous selection
+
+```
+.selectMore(<STRING|ALLOCATION-ID>) -> history, selection
+```
+
 #### Deselect
 
 Deselects elements by allocation id. Deselects all if list is empty
