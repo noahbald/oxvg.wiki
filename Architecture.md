@@ -71,6 +71,20 @@ What can be parellelised should be parallelised to achieve high performance. Thr
 | Linting elements       | Threadable                   | No              |
 | Linting LSP            | Asyncable                    | Async           |
 
+# Paths
+
+SVG paths are handled in the `oxvg_path` crate, it's main purpose is to provide various path representations and the means to convert between them. Each path representation comes with a set of available features.
+
+## SVG paths (`oxvg_path::paths::svg`)
+
+SVG paths are designed to be as compressible as possible in a string representation. A path is a set of [commands](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/d#path_commands) which consist of a command, specified by a character followed by a fixed number of float arguments.
+
+In OXVG, this is primarily used for parsing and serializing paths from SVG documents.
+
+## Segment paths (`oxvg_path::paths::svg`)
+
+
+
 # Binary
 
 The binary is defined in `crates/oxvg/` and allows a user to invoke OXVG's features from the CLI.
