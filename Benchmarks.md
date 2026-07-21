@@ -91,7 +91,7 @@ xychart horizontal
     title "Output size (MB) of Oxygen icon theme"
     x-axis [Original, SVGO, SVGCleaner, OXVG]
     y-axis "Total size (MB)" 0 --> 1200
-    bar [1200, 511, 504, 515]
+    bar [1200, 511, 504, 509]
 ```
 
 ## Performance
@@ -108,7 +108,7 @@ xychart horizontal
     title "Average cleaning time (ms) in W3C SVG 1.1 TestSuite"
     x-axis ["SVGO 4.0.0 (Node)", "SVGO 4.0.0 (Bun)", "SVGCleaner 0.9.6", OXVG]
     y-axis "Time (ms)" 0 --> 6
-    bar [6.0, 4.9, 2.5, 0.1]
+    bar [6.0, 4.9, 2.5, 0.2]
 ```
 
 ```mermaid
@@ -123,7 +123,7 @@ xychart horizontal
     title "Average cleaning time (ms) in Oxygen icon theme"
     x-axis ["SVGO 4.0.0 (Node)", "SVGO 4.0.0 (Bun)", "SVGCleaner 0.9.6", OXVG]
     y-axis "Time (ms)" 0 --> 200
-    bar [196.5, 160.0, 5.5, 19.5]
+    bar [196.5, 160.0, 5.5, 18.7]
 ```
 
 <details>
