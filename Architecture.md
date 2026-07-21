@@ -99,19 +99,22 @@ By only parsing and serializing a path, you will be given the smallest non-destr
   - A normal pair (e.g. `0.1 2` cannot have it's space omitted; `1 0.2` cannot have the leading `0` omitted)
   - A float followed by a float <0 (e.g `0.1.1` is `0.1 0.1`)
   - Any number followed by a negative (e.g. `-2.5e-6-2` is `-2.5e-6 -2`)
-  - Implicit data can also make use of these rules (e.g. `M0.1-2-5.1.6` is M0.1 -2 L-5.1 0.6`)
+  - Implicit data can also make use of these rules (e.g. `M0.1-2-5.1.6` is `M0.1 -2 L-5.1 0.6`)
 
 ## Segment paths (`oxvg_path::paths::svg`)
 
 Segment paths are designed to be as computationally straightforward as possible. The 20 different command types are distilled into 3 types with a richer set of methods available to them.
 
 Segment paths has methods more useful for manipulation and calculations
+
 - `iter_start_cursor` and `iter_start_cursor_mut` iterates through the segment with it's `Item` providing useful context for each command visited.
 - `oxvg_path::algorithm` with various geospacial algorithms
 - `simplify`, used as part of `oxvg_path::svg::Path::optimize` to clean up and minify path data.
   - Some of options in `oxvg_path::optimize::Options` are directly applied by this method
 - `from_svg` and `to_svg` to convert from `oxvg_path::svg::Path`
   - By converting between representations, you will be given an improved representation by selecting the best options of relative/absolute commands and line/curve shorthands
+
+<br/>
 
 - `Path` is a set of `Segment`s
 - `Segment` represents `M`/`m` commands as it's `start` property
