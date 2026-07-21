@@ -81,9 +81,45 @@ SVG paths are designed to be as compressible as possible in a string representat
 
 In OXVG, this is primarily used for parsing and serializing paths from SVG documents.
 
+- `Path` is a set of `Data`
+- `Data` is an enum of 20 variants
+- `Data::*` variants each have a fixed array of `f64` arguments.
+- `Data::Implicit` is a special recursive variant that omits the command char.
+
+### Serializing
+
+By only parsing and serializing a path, you will be given the smallest non-destructive representation of the path as possible.
+
+- Each `Data::*` variant has an associated char
+- Each `f64` of `Data` has the following possible variations of printing
+  - A signed/unsigned float (e.g. `-0.1`)
+  - A signed/unsigned integer (e.g. `1`)
+  - A signed/unsigned exponential (e.g. `1e6` or `1e-6`)
+- Each pair of `f64` Data has the following possible variations of printing
+  - A normal pair (e.g. `0.1 2` cannot have it's space omitted; `1 0.2` cannot have the leading `0` omitted)
+  - A float followed by a float <0 (e.g `0.1.1` is `0.1 0.1`)
+  - Any number followed by a negative (e.g. `-2.5e-6-2` is `-2.5e-6 -2`)
+  - Implicit data can also make use of these rules (e.g. `M0.1-2-5.1.6` is M0.1 -2 L-5.1 0.6`)
+
 ## Segment paths (`oxvg_path::paths::svg`)
 
+Segment paths are designed to be as computationally straightforward as possible. The 20 different command types are distilled into 3 types with a richer set of methods available to them.
 
+Segment paths has methods more useful for manipulation and calculations
+- `iter_start_cursor` and `iter_start_cursor_mut` iterates through the segment with it's `Item` providing useful context for each command visited.
+- `oxvg_path::algorithm` with various geospacial algorithms
+- `simplify`, used as part of `oxvg_path::svg::Path::optimize` to clean up and minify path data.
+  - Some of options in `oxvg_path::optimize::Options` are directly applied by this method
+- `from_svg` and `to_svg` to convert from `oxvg_path::svg::Path`
+  - By converting between representations, you will be given an improved representation by selecting the best options of relative/absolute commands and line/curve shorthands
+
+- `Path` is a set of `Segment`s
+- `Segment` represents `M`/`m` commands as it's `start` property
+- `Segment` has a set of `Data`
+- `Data` is an enum of 3 variants
+- `Data::LineTo` contains `Point` representing the equialent `L` command and arguments
+- `Data::CurveTo` contains `Curve` representing the equivalent `C` command and arguments
+- `Data::ArcTo` contains `Arc` representing the equivalent `A` command with it's arguments converted to a computationally friendly representation.
 
 # Binary
 
