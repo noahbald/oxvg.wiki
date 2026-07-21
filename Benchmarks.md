@@ -139,6 +139,9 @@ timeit { ./target/release/oxvg optimise -r -. -o w3c-optimised w3c } | $in / 113
 glob w3c/**/*.svg | timeit { par-each { ./target/release/svgcleaner $in $"(mktemp).svg" } } | $in / 1139
 timeit { node ./bin/svgo.js -f w3c -r -o w3c-optimised } | $in / 1139
 timeit { bun ./bin/svgo.js -f w3c -r -o w3c-optimised } | $in / 1139
+
+# Output directory measured with `dust`
+dust w3c-optimised -t
 ```
 
 You may notice this produces SVGO results that look proportionally different to [svgcleaner's](https://github.com/RazrFalcon/svgcleaner?tab=readme-ov-file#cleaning-time).
