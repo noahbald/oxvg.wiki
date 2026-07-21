@@ -70,6 +70,7 @@ config:
     xyChart:
         width: 622
         height: 181
+        showDataLabel: true
 
 ---
 xychart horizontal
@@ -85,6 +86,7 @@ config:
     xyChart:
         width: 622
         height: 181
+        showDataLabel: true
 
 ---
 xychart horizontal
@@ -102,6 +104,7 @@ config:
     xyChart:
         width: 622
         height: 181
+        showDataLabel: true
 
 ---
 xychart horizontal
@@ -117,6 +120,7 @@ config:
     xyChart:
         width: 622
         height: 181
+        showDataLabel: true
 
 ---
 xychart horizontal
