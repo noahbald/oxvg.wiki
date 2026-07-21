@@ -123,7 +123,7 @@ xychart horizontal
     title "Average cleaning time (ms) in Oxygen icon theme"
     x-axis ["SVGO 4.0.0 (Node)", "SVGO 4.0.0 (Bun)", "SVGCleaner 0.9.6", OXVG]
     y-axis "Time (ms)" 0 --> 200
-    bar [196.5, 160.0, 5.5, 18.7]
+    bar [196.5, 160.0, 5.5, 3.7]
 ```
 
 <details>
