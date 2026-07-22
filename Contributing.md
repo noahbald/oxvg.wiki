@@ -92,6 +92,20 @@ These resources are informative specs and can be used to guide development
 - [SVG 2 Attribute Index](https://svgwg.org/svg2-draft/attindex.html)
 - [SVG 2 Property Index](https://svgwg.org/svg2-draft/propidx.html)
 
+## Releases
+
+Automated releases have a strict set of criteria to ensure only authorised releases are allowed
+
+- `push` must be on `main`; and
+- `push` commit message must be a version (e.g. `0.0.1-1`); and
+- `push` tag must be a version (e.g. `v0.0.1-1`)
+
+Automated releases will do the following
+
+- Publish npm packages from workflow artifacts
+  - Fresh `NPM_TOKEN` must be provided prior to release
+- Publish binary artifacts from workflow to release page
+
 ### Computer Readable
 
 These resources can be used for codegen
