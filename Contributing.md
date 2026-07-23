@@ -106,6 +106,8 @@ Automated releases will do the following
   - Fresh `NPM_TOKEN` must be provided prior to release
 - Publish binary artifacts from workflow to release page
 
+Cargo releases are done manually using `cargo login` followed by `cargo release <level|version> --no-tag --no-push --workspace`
+
 ### Computer Readable
 
 These resources can be used for codegen
