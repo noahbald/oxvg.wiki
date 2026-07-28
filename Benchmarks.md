@@ -153,6 +153,36 @@ These results are not statistically pure; they are based off a single run of the
 
 </details>
 
+# SVG to JSX transormation
+
+When running against SVGR's defaults, OXVG is also considerably faster. Alongside that I couldn't get SVGR to successfully process the w3c suite.
+
+```mermaid
+---
+config:
+    xyChart:
+        width: 622
+        height: 181
+        showDataLabel: true
+
+---
+xychart horizontal
+    title "Average build time (ms) in Oxygen icon theme"
+    x-axis [svgr, "svgr --no-svgo", "oxvg jsx", "oxvg jsx --no-oxvg"]
+    y-axis "Files (#)" 0 --> 163
+    bar [154.3, 162.4, 3.4, 2.2]
+```
+
+<details>
+<summary>How it's run</summary>
+
+```
+timeit { node ./svgr/packages/cli/bin/svgr --out-dir ~/Projects/oxygen-jsx -- oxygen }
+timeit { ./oxvg/target/release/oxvg jsx --no-warn -r -o ~/Projects/oxygen-jsx/ ./oxygen/ }
+```
+
+</details>
+
 # Distribution
 
 Distribution competes primarily in portability and size. By being portable, OXVG can be useful for people in as many environments as possible. By being small, OXVG can be cheaper to include as a dependency.
