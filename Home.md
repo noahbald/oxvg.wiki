@@ -13,6 +13,7 @@ For use as a library, please refer to their [respective docs](https://crates.io/
   - [Formatter](https://github.com/noahbald/oxvg/wiki/Formatter)
   - [Actions](https://github.com/noahbald/oxvg/wiki/Actions)
   - [Linter](https://github.com/noahbald/oxvg/wiki/Linter)
+  - [JSX/React](https://github.com/noahbald/oxvg/wiki/JSX)
 - [Rust Libraries](https://crates.io/users/noahbald)
 - [NPM Libraries](https://www.npmjs.com/~oxvg)
 - Distributions
