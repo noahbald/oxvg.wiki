@@ -103,7 +103,6 @@ Automated releases have a strict set of criteria to ensure only authorised relea
 Automated releases will do the following
 
 - Publish npm packages from workflow artifacts
-  - Fresh `NPM_TOKEN` must be provided prior to release
 - Publish binary artifacts from workflow to release page
 
 Cargo releases are done manually using `cargo login` followed by `cargo release <level|version> --no-tag --no-push --workspace`
