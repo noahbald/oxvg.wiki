@@ -45,6 +45,8 @@ oxvg optimise svgs/ -r -o output/ -. --no-ignore
 
 There are some differences to SVGO driven both by the limitation and advantages of writing such a library natively. Some notable differences are as follows.
 
+Libraries include `convertSvgoConfig` (JavaScript) or `from_svgo_plugin_config` (Rust) to safely and easily switch over from your existing configuration.
+
 ## Configuration
 By using Serde to parse configuration files it has to fit a concrete structure. In order to have a configuration exactly the same as SVGO we would have to implement too many custom de-serializations.
 
