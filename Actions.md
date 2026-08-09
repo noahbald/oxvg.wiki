@@ -1,5 +1,5 @@
 > [!WARNING]
-> Actions is in the planning stage
+> Actions are under development
 
 # Overview
 
