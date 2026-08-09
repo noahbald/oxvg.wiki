@@ -40,6 +40,34 @@ cat my-file.transformed.svg | oxvg action --derive-state
 }
 ```
 
+Together, actions can be used to build useful generative programs
+
+```nu
+def generate-nested []: nothing -> string {
+    mut svg = '<svg viewBox="-50 -50 100 100"><rect x="-40" y="-40" width="80" height="80" fill="purple"/></svg>'
+
+    for _ in 1..5 {
+        # Derive state from OXVG to inspect current document
+        let state = ($svg | oxvg action --derive-state -- -select rect | from json)
+        
+        # Condition based on allocation ID from state
+        let fill = if ($state.selection.0 % 2 == 0) { "gold" } else { "teal" }
+
+        # Apply transformations
+        $svg = ($svg | oxvg action -- 
+            -select rect 
+            -duplicate 
+            -rotate 15 
+            -scale 0.8 
+            -style fill $fill
+        )
+    }
+
+    # Return optimized SVG string
+    $svg | oxvg action -- -optimise
+}
+```
+
 ### SVG Output
 
 Actions will be completely self-contained within OXVG. An application can pass an SVG to OXVG with a list of actions. OXVG will then respond with a transformed SVG attached with an `oxvg:state` element for selections, history, state, etc.
