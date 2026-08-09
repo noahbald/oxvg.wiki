@@ -1,6 +1,6 @@
 The linter analyses an SVG document to find and report problems with the document's contents.
 
-# Planned rules
+# Implemented rules
 
 - [x] no-unknown-elements: reports elements that don't belong to it's parent's content-model
 - [x] no-unknown-attributes: reports attributes that don't belong to it's element's content model
