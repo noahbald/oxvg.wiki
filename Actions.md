@@ -232,63 +232,6 @@ Toggles the class of the selected elements with the given class name by removing
 ```
 .class(<NAME>) -> history, document
 ```
-#### Clone
-
-> [!WARNING]
-> May cause SVG content-model violation.
-
-Creates a `<use>` element for each selected element, referencing it by `id`. Adds a random `id` if not present. Selects the new `use` elements.
-
-```
-.clone() -> history, document, selection
-```
-
-#### Delete
-
-Removes each selected element from the document. Deselects.
-
-```
-.delete() -> history, document, selection
-```
-
-#### Duplicate
-
-Creates a deep copy of each selected element and puts it after the selected element. Selection moved to copies.
-
-```
-.duplicate() -> history, document, selection
-```
-
-#### Flatten
-
-> [!WARNING]
-> May cause SVG content-model violation.
-
-Removes the selected elements, replacing itself with it's children. Selection moved to children.
-
-```
-.flatten() -> history, document, selection
-```
-
-#### Insert
-
-Creates a new element and inserts it into the current selection. Selects the new elements. Has no effect if the parent doesn't accept the tag as a child of it's [[content-model](https://svgwg.org/svg2-draft/eltindex.html)](https://svgwg.org/svg2-draft/eltindex.html).
-
-```
-# alias: createElement
-.insert(<QUAL-NAME>) -> history, document, selection
-```
-
-#### Wrap
-
-> [!WARNING]
-> May cause SVG content-model violation.
-
-Wraps each selected element in the given element. Adjacent selections will be grouped within the same element. Selection moved to created elements.
-
-```
-.wrap(<QUAL-NAME>) -> history, document, selection
-```
 
 #### Optimise
 
@@ -394,6 +337,45 @@ Structure actions semantically change the contents of the SVG document.
 
 #### Creation
 
+##### Insert
+
+Creates a new element and inserts it into the current selection. Selects the new elements. Has no effect if the parent doesn't accept the tag as a child of it's [[content-model](https://svgwg.org/svg2-draft/eltindex.html)](https://svgwg.org/svg2-draft/eltindex.html).
+
+```
+# alias: createElement
+.insert(<QUAL-NAME>) -> history, document, selection
+```
+
+##### Duplicate
+
+Creates a deep copy of each selected element and puts it after the selected element. Selection moved to copies.
+
+```
+.duplicate() -> history, document, selection
+```
+
+##### Wrap
+
+> [!WARNING]
+> May cause SVG content-model violation.
+
+Wraps each selected element in the given element. Adjacent selections will be grouped within the same element. Selection moved to created elements.
+
+```
+.wrap(<QUAL-NAME>) -> history, document, selection
+```
+
+##### Clone
+
+> [!WARNING]
+> May cause SVG content-model violation.
+
+Creates a `<use>` element for each selected element, referencing it by `id`. Adds a random `id` if not present. Selects the new `use` elements.
+
+```
+.clone() -> history, document, selection
+```
+
 ##### Anchor Link
 
 > [!WARNING]
@@ -414,6 +396,28 @@ Wraps each selected element in a [[group element](https://developer.mozilla.org/
 
 ```
 .group() -> history, document, selection
+```
+
+#### Deletion
+
+
+##### Delete
+
+Removes each selected element from the document. Deselects.
+
+```
+.delete() -> history, document, selection
+```
+
+##### Flatten
+
+> [!WARNING]
+> May cause SVG content-model violation.
+
+Removes the selected elements, replacing itself with it's children. Selection moved to children.
+
+```
+.flatten() -> history, document, selection
 ```
 
 #### Order
