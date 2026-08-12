@@ -327,6 +327,13 @@ Merges the paths, producing a path that fills the area that both the paths cover
 
 ##### Subtract
 
+Merges the paths, producing a path that clips other paths. Deselects any removed paths.
+
+```
+.pathSubtract() -> document, history, selection
+```
+##### XOR
+
 Merges the paths, producing a path that fills the area that the paths hadn't overlapped. Deselects any removed paths.
 
 ```
