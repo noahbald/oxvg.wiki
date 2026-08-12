@@ -379,7 +379,21 @@ Each transform action appends to the selected elements' `transform` attribute. H
 ### Structure
 
 Structure actions semantically change the contents of the SVG document.
-#### Anchor Link
+
+#### Creation
+
+##### Wrap
+
+> [!WARNING]
+> May cause SVG content-model violation.
+
+Wraps each selected element in the given element. Adjacent selections will be grouped within the same element. Selection moved to created elements.
+
+```
+.wrap(<QUAL_NAME>) -> history, document, selection
+```
+
+##### Anchor Link
 
 > [!WARNING]
 > May cause SVG content-model violation.
@@ -390,7 +404,7 @@ Wraps each selected element in an [[anchor link element](https://developer.mozil
 .anchorLink(<STRING>) -> history, document, selection
 ```
 
-#### Group
+##### Group
 
 > [!WARNING]
 > May cause SVG content-model violation.
@@ -399,6 +413,17 @@ Wraps each selected element in a [[group element](https://developer.mozilla.org/
 
 ```
 .group() -> history, document, selection
+```
+
+##### Create Element
+
+> [!WARNING]
+> May cause SVG content-model violation.
+
+Appends a new element as a child for each element. Selection moved to created elements.
+
+```
+.createElement(<QUAL_NAME>) -> history, document, selection
 ```
 
 #### Order
