@@ -241,6 +241,7 @@ Toggles the class of the selected elements with the given class name by removing
 Runs a set of optimisation jobs upon the document, accepts a JSON string matching the "optimisation" option in [`[oxvgrc.json](https://github.com/noahbald/oxvg/wiki/Configuration)`](https://github.com/noahbald/oxvg/wiki/Configuration). Also has the effect of the "Forget" action.
 
 ```
+# alias: optimize
 .optimise(<CONFIG>) -> document, state
 ```
 #### Paste
