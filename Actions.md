@@ -340,11 +340,20 @@ Structure actions semantically change the contents of the SVG document.
 
 ##### Insert
 
-Creates a new element and inserts it into the current selection. Selects the new elements. Has no effect if the parent doesn't accept the tag as a child of it's [[content-model](https://svgwg.org/svg2-draft/eltindex.html)](https://svgwg.org/svg2-draft/eltindex.html).
+Creates a new SVG element and inserts it into the current selection. Selects the new elements. Has no effect if the parent doesn't accept the tag as a child of it's [[content-model](https://svgwg.org/svg2-draft/eltindex.html)](https://svgwg.org/svg2-draft/eltindex.html).
 
 ```
 # alias: createElement
 .insert(<QUAL-NAME>) -> history, document, selection
+```
+
+##### Insert Namespaced
+
+Creates a new element and inserts it into the current selection. Selects the new elements. Has no effect if the parent doesn't accept the tag as a child of it's [[content-model](https://svgwg.org/svg2-draft/eltindex.html)](https://svgwg.org/svg2-draft/eltindex.html).
+
+```
+# alias: createElementNS
+.insertNS(<URI>, <QUAL-NAME>) -> history, document, selection
 ```
 
 ##### Duplicate
