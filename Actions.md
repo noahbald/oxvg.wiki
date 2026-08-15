@@ -95,6 +95,22 @@ Action interfaces here will be outlined as follows
 .<action-name>(<list-of args>) -> <list of updated `oxvg:state`>
 ```
 
+### Effects
+
+Each action has some effect, as specified by the return types given in this spec. An action that affected everything would look like this.
+
+```
+.<action-name>(<list-of args>) -> history, clipboard, document, state, selection, tree, ui
+```
+
+- History: The command is significant enough to be recorded in the `history` property of the OXVG state
+- Clipboard: The current internal clipboard of the OXVG state will be replaced
+- Document: The content of the document will change
+- State: A property of the OXVG state will be mutated (usually implied by history, clipboard, selection)
+- Selection: The current selection of the OXVG state will be replaced
+- Tree: A document node will be added/removed/moved. Allocation IDs will be recalculated to maintain linearity.
+- UI: A signal is added to the OXVG state to indicate that the client should display some UI.
+
 ### Responses
 
 After all specified actions are completed, a response will be generated containing an `oxvg:state` element at the end of the document. The state should be treated as a read-only specification of information that the client can use to display information to the user. OXVG provides utilities to derive additional state information.
@@ -255,7 +271,7 @@ Runs a set of optimisation jobs upon the document, accepts a JSON string matchin
 Parse the given text as XML/SVG and paste it after the last selected element. If omitted, uses the content in `<oxvg:clipboard>`. If both are empty, does nothing. Selects the root of the pasted tree.
 
 ```
-.paste(<TEXT?>) -> document, history, selection
+.paste(<TEXT?>) -> document, history, selection, tree
 ```
 
 #### Path
@@ -270,7 +286,7 @@ The merge will keep only the front-most element's attributes, omitting any attri
 Merges the paths, producing a path that fills the area that the paths overlapped. Deselects any removed paths.
 
 ```
-.pathIntersect() -> document, history, selection
+.pathIntersect() -> document, history, selection, tree
 ```
 
 ##### Union
@@ -278,7 +294,7 @@ Merges the paths, producing a path that fills the area that the paths overlapped
 Merges the paths, producing a path that fills the area that both the paths covered. Deselects any removed paths.
 
 ```
-.pathUnion() -> document, history, selection
+.pathUnion() -> document, history, selection, tree
 ```
 
 ##### Subtract
@@ -286,14 +302,14 @@ Merges the paths, producing a path that fills the area that both the paths cover
 Merges the paths, producing a path that clips other paths. Deselects any removed paths.
 
 ```
-.pathSubtract() -> document, history, selection
+.pathSubtract() -> document, history, selection, tree
 ```
 ##### XOR
 
 Merges the paths, producing a path that fills the area that the paths hadn't overlapped. Deselects any removed paths.
 
 ```
-.pathSubtract() -> document, history, selection
+.pathXor() -> document, history, selection, tree
 ```
 
 #### Style
@@ -344,7 +360,7 @@ Creates a new SVG element and inserts it into the current selection. Selects the
 
 ```
 # alias: createElement
-.insert(<QUAL-NAME>) -> history, document, selection
+.insert(<QUAL-NAME>) -> history, document, selection, tree
 ```
 
 ##### Insert Namespaced
@@ -353,7 +369,7 @@ Creates a new element and inserts it into the current selection. Selects the new
 
 ```
 # alias: createElementNS
-.insertNS(<URI>, <QUAL-NAME>) -> history, document, selection
+.insertNS(<URI>, <QUAL-NAME>) -> history, document, selection, tree
 ```
 
 ##### Duplicate
@@ -361,7 +377,7 @@ Creates a new element and inserts it into the current selection. Selects the new
 Creates a deep copy of each selected element and puts it after the selected element. Selection moved to copies.
 
 ```
-.duplicate() -> history, document, selection
+.duplicate() -> history, document, selection, tree
 ```
 
 ##### Wrap
@@ -372,7 +388,7 @@ Creates a deep copy of each selected element and puts it after the selected elem
 Wraps each selected element in the given element. Adjacent selections will be grouped within the same element. Selection moved to created elements.
 
 ```
-.wrap(<QUAL-NAME>) -> history, document, selection
+.wrap(<QUAL-NAME>) -> history, document, selection, tree
 ```
 
 ##### Clone
@@ -383,7 +399,7 @@ Wraps each selected element in the given element. Adjacent selections will be gr
 Creates a `<use>` element for each selected element, referencing it by `id`. Adds a random `id` if not present. Selects the new `use` elements.
 
 ```
-.clone() -> history, document, selection
+.clone() -> history, document, selection, tree
 ```
 
 ##### Anchor Link
@@ -394,7 +410,7 @@ Creates a `<use>` element for each selected element, referencing it by `id`. Add
 Wraps each selected element in an [[anchor link element](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/a)](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/a). Adjacent selections will be grouped within the same link. Selection moved to links.
 
 ```
-.anchorLink(<STRING>) -> history, document, selection
+.anchorLink(<STRING>) -> history, document, selection, tree
 ```
 
 ##### Group
@@ -405,7 +421,7 @@ Wraps each selected element in an [[anchor link element](https://developer.mozil
 Wraps each selected element in a [[group element](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/g)](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/g). Adjacent selections will be grouped within the same element. Selection moved to groups.
 
 ```
-.group() -> history, document, selection
+.group() -> history, document, selection, tree
 ```
 
 #### Deletion
@@ -416,7 +432,7 @@ Wraps each selected element in a [[group element](https://developer.mozilla.org/
 Removes each selected element from the document. Deselects.
 
 ```
-.delete() -> history, document, selection
+.delete() -> history, document, selection, tree
 ```
 
 ##### Flatten
@@ -427,7 +443,7 @@ Removes each selected element from the document. Deselects.
 Removes the selected elements, replacing itself with it's children. Selection moved to children.
 
 ```
-.flatten() -> history, document, selection
+.flatten() -> history, document, selection, tree
 ```
 
 #### Order
@@ -439,7 +455,7 @@ Moves the selected elements place within it's parent
 Moves the selected elements to be in front of all it's siblings.
 
 ```
-.front() -> document, history
+.front() -> document, history, tree
 ```
 
 ##### Push
@@ -447,7 +463,7 @@ Moves the selected elements to be in front of all it's siblings.
 Moves the selected elements to be in front of their next sibling.
 
 ```
-.push() -> document, history
+.push() -> document, history, tree
 ```
 
 ##### Pull
@@ -455,7 +471,7 @@ Moves the selected elements to be in front of their next sibling.
 Moves the selected elements to be behind their previous sibling.
 
 ```
-.pull() -> document, history
+.pull() -> document, history, tree
 ```
 
 ##### Back
@@ -463,7 +479,7 @@ Moves the selected elements to be behind their previous sibling.
 Moves the selected elements to be behind all of it's siblings.
 
 ```
-.back() -> document, history
+.back() -> document, history, tree
 ```
 
 #### Step
@@ -478,7 +494,7 @@ Moves the selected elements up or down the tree, unless it's at the root or leaf
 Moves the selected element into the start of it's next sibling. Does nothing if it's the last child.
 
 ```
-.stepIn() -> document, history
+.stepIn() -> document, history, tree
 ```
 
 ##### Step Out
@@ -489,7 +505,7 @@ Moves the selected element into the start of it's next sibling. Does nothing if 
 Moves the selected element up to be behind it's parent.
 
 ```
-.stepOut() -> document, history
+.stepOut() -> document, history, tree
 ```
 
 #### Append
@@ -500,7 +516,7 @@ Moves the selected element up to be behind it's parent.
 Move the selected elements to be the last child of the given allocation id.
 
 ```
-.append(<ALLOCATION-ID>) -> document, history
+.append(<ALLOCATION-ID>) -> document, history, tree
 ```
 
 #### Insert Before
@@ -511,7 +527,7 @@ Move the selected elements to be the last child of the given allocation id.
 Move the selected elements before the given allocation id.
 
 ```
-.insertBefore(<ALLOCATION-ID>) -> document, history
+.insertBefore(<ALLOCATION-ID>) -> document, history, tree
 ```
 
 ### State
