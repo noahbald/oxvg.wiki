@@ -396,7 +396,7 @@ Wraps each selected element in the given element. Adjacent selections will be gr
 > [!WARNING]
 > May cause SVG content-model violation.
 
-Creates a `<use>` element for each selected element, referencing it by `id`. Adds a random `id` if not present. Selects the new `use` elements.
+Wraps each element in `<symbol>` under the root `<svg>` and creates an adjacent `<use>` element, referencing `<symbol>` by a random `id`. Selects the new `use` elements.
 
 ```
 .clone() -> history, document, selection, tree
