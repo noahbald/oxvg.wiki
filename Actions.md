@@ -560,6 +560,46 @@ Like "Select", but keeps the previous selection
 .selectMore(<STRING|ALLOCATION-ID>) -> history, selection
 ```
 
+#### First Child
+
+Selects the first-child of the current selection. Does nothing if the selection has no children.
+
+```
+.firstChild() -> history, selection
+```
+
+#### Previous Sibling
+
+Selects the previous-sibling of the current selection. Does nothing if the selection is the first-child.
+
+```
+.previousSibling() -> history, selection
+```
+
+#### Next Sibling
+
+Selects the next-sibling of the current selection. Does nothing if the selection is the last-child.
+
+```
+.nextSibling() -> history, selection
+```
+
+#### Last Child
+
+Selects the last-child of the current selection. Does nothing if the selection has no children.
+
+```
+.lastChild() -> history, selection
+```
+
+#### Parent
+
+Selects the parent of the current selection. Does nothing if the selection is the root.
+
+```
+.parent() -> history, selection
+```
+
 #### Deselect
 
 Deselects elements by allocation id. Deselects all if list is empty
