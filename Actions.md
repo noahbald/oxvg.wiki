@@ -508,28 +508,6 @@ Moves the selected element up to be behind it's parent.
 .stepOut() -> document, history, tree
 ```
 
-#### Append
-
-> [!WARNING]
-> May cause SVG content-model violation.
-
-Move the selected elements to be the last child of the given allocation id.
-
-```
-.append(<ALLOCATION-ID>) -> document, history, tree
-```
-
-#### Insert Before
-
-> [!WARNING]
-> May cause SVG content-model violation.
-
-Move the selected elements before the given allocation id.
-
-```
-.insertBefore(<ALLOCATION-ID>) -> document, history, tree
-```
-
 ### State
 
 #### Forget
