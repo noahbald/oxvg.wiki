@@ -263,15 +263,15 @@ Runs a set of optimisation jobs upon the document, accepts a JSON string matchin
 #### Paste
 
 > [!WARNING]
-> Paste is not checked for validity and may procure duplicate ids or other SVG violations. Invalid XML will return an error.
+> Paste is not checked for validity and may procure duplicate ids or other SVG violations.
 
 > [!WARNING]
 > May cause SVG content-model violation.
 
-Parse the given text as XML/SVG and paste it after the last selected element. If omitted, uses the content in `<oxvg:clipboard>`. If both are empty, does nothing. Selects the root of the pasted tree.
+Uses the content in `<oxvg:clipboard>`. If empty, does nothing. Selects the root of the pasted tree.
 
 ```
-.paste(<TEXT?>) -> document, history, selection, tree
+.paste -> document, history, selection, tree
 ```
 
 #### Path
