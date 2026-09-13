@@ -213,14 +213,6 @@ Returns version and application info
 .about() -> ui: dialog
 ```
 
-#### Action List
-
-Returns the list of actions and their specification.
-
-```
-.actionList() -> ui: dialog
-```
-
 #### Copy
 
 Copy the selected element(s) to clipboard, separated by newline. Adds deep copy of selected elements to `<oxvg:clipboard>`.
